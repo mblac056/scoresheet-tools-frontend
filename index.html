@@ -70,6 +70,56 @@
     
   </div>
 
+  <button class="about-button" id="about-button">?</button>
+  
+  <div class="side-panel" id="side-panel">
+    <button class="close-button" id="close-button">×</button>
+    <div class="about-content">
+      <h2 class="highlight">About Scoresheet Tools</h2>
+
+      <p>Hey there! Welcome to Scoresheet Tools, a simple yet powerful website designed to help you convert Barbershop Harmony Society Official Scoring Summaries into more usable formats. Whether you're a contest organizer, barbershop historian, or just a data enthusiast, this tool will make working with scoresheets easier and faster.</p>
+
+      <h3 class="highlight">What does this site do?</h3>
+
+      <p>Scoresheet Tools lets you upload your Barbershop Harmony Society Official Scoring Summary PDFs and quickly convert them into:</p>
+
+      <ul>
+        <li><strong>CSV</strong>: Extracts the scoring table from the scoresheet, great for general spreadsheet use.</li>
+        <li><strong>JSON</strong>: Extracts the scoring table from the scoresheet, great for developers and data integration.</li>
+        <li><strong>Pivot CSV</strong>: Extracts the scoring table from the scoresheet, designed specifically for pivot table analysis.</li>
+        <li><strong>Metadata</strong>: Extracts other key information from the scoresheet, such as the panel, awards, draw, footnote, and more.</li>
+      </ul>
+
+      <p>Check out these sample outputs to see exactly what you get from each conversion, based on <a href="/2025_INTL_CF.pdf" target="_blank">this sample scoresheet</a>.</p>
+      <ul>
+        <li><a href="/csv.csv" target="_blank">CSV</a></li>
+        <li><a href="/json.json" target="_blank">JSON</a></li>
+        <li><a href="/csv_pivot.csv" target="_blank">Pivot CSV</a></li>
+        <li><a href="/metadata.json" target="_blank">Metadata</a></li>
+      </ul>
+
+      <h3 class="highlight">What about other organizations?</h3>
+
+      <p>Right now, this website only supports the new style of Official Scoring Summaries from the Barbershop Harmony Society. Scoresheets from Sweet Adelines International or other international barbershop organizations aren't currently supported—yet! Expanding to include more formats is definitely on the radar, so stay tuned.</p>
+
+      <h3 class="highlight">How does it work?</h3>
+
+      <p>Behind the scenes, Scoresheet Tools uses Python and Tabula-py to process your PDFs. The code is open source, so if you're curious, want to suggest features, or even want to contribute, feel free to check out the GitHub repository:</p>
+
+      <p><a href="https://github.com/mblac056/scoresheet-tools-backend" target="_blank">Scoresheet Tools Backend on GitHub</a></p>
+
+      <h3 class="highlight">Is it perfect?</h3>
+
+      <p>Not quite! This site is very much a work in progress. It's been designed for simplicity, speed, and ease of use, but there might still be a few rough edges. If you encounter issues or have suggestions, your feedback is more than welcome!</p>
+
+      <h3 class="highlight">Anything else?</h3>
+
+      <p>Your uploaded scoresheets are processed temporarily, and no data is saved or retained long-term. We take your privacy seriously.</p>
+
+      <p style="font-weight: bold;">Thanks for using Scoresheet Tools—happy harmonizing!</p>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>

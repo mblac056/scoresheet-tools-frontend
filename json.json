@@ -1,0 +1,1438 @@
+[
+    {
+        "placement": 1,
+        "group": "The Westminster Chorus",
+        "combined_total_scores": {
+            "MUS": 96.8,
+            "PER": 94.0,
+            "SNG": 96.2,
+            "Total": 95.6
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 96.8,
+                    "PER": 94.0,
+                    "SNG": 96.2,
+                    "Total": 95.6
+                },
+                "songs": [
+                    {
+                        "title": "Hard To Say I'm Sorry/You're The Inspiration [Justin Miller]",
+                        "scores": {
+                            "MUS": 97.8,
+                            "PER": 93.5,
+                            "SNG": 97.0,
+                            "Total": 96.1
+                        }
+                    },
+                    {
+                        "title": "Always Starting Over (from If/Then) [Aaron Dale]",
+                        "scores": {
+                            "MUS": 95.8,
+                            "PER": 94.5,
+                            "SNG": 95.3,
+                            "Total": 95.2
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 2,
+        "group": "Heralds of Harmony",
+        "combined_total_scores": {
+            "MUS": 95.0,
+            "PER": 93.4,
+            "SNG": 93.0,
+            "Total": 93.8
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 95.0,
+                    "PER": 93.4,
+                    "SNG": 93.0,
+                    "Total": 93.8
+                },
+                "songs": [
+                    {
+                        "title": "It's Not Where You Start Medley [Clay Hine]",
+                        "scores": {
+                            "MUS": 95.3,
+                            "PER": 93.3,
+                            "SNG": 92.8,
+                            "Total": 93.8
+                        }
+                    },
+                    {
+                        "title": "The Impossible Dream (from Man Of La Mancha) [Clay Hine]",
+                        "scores": {
+                            "MUS": 94.8,
+                            "PER": 93.5,
+                            "SNG": 93.3,
+                            "Total": 93.8
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 3,
+        "group": "Gotham",
+        "combined_total_scores": {
+            "MUS": 93.0,
+            "PER": 94.0,
+            "SNG": 93.5,
+            "Total": 93.5
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 93.0,
+                    "PER": 94.0,
+                    "SNG": 93.5,
+                    "Total": 93.5
+                },
+                "songs": [
+                    {
+                        "title": "Why Try To Change Me Now? [Cay Outerbridge]",
+                        "scores": {
+                            "MUS": 91.5,
+                            "PER": 92.0,
+                            "SNG": 93.0,
+                            "Total": 92.2
+                        }
+                    },
+                    {
+                        "title": "All Over The World/Dancing In The Street [Patrick McAlexander]",
+                        "scores": {
+                            "MUS": 94.5,
+                            "PER": 96.0,
+                            "SNG": 94.0,
+                            "Total": 94.8
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 4,
+        "group": "Parkside Harmony",
+        "combined_total_scores": {
+            "MUS": 93.7,
+            "PER": 93.5,
+            "SNG": 92.2,
+            "Total": 93.1
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 93.7,
+                    "PER": 93.5,
+                    "SNG": 92.2,
+                    "Total": 93.1
+                },
+                "songs": [
+                    {
+                        "title": "50's Gold Medley [Aaron Dale]",
+                        "scores": {
+                            "MUS": 94.0,
+                            "PER": 93.0,
+                            "SNG": 92.8,
+                            "Total": 93.3
+                        }
+                    },
+                    {
+                        "title": "American Pie [Aaron Dale]",
+                        "scores": {
+                            "MUS": 93.3,
+                            "PER": 94.0,
+                            "SNG": 91.5,
+                            "Total": 92.9
+                        }
+                    },
+                    {
+                        "title": NaN,
+                        "scores": {
+                            "MUS": NaN,
+                            "PER": NaN,
+                            "SNG": NaN,
+                            "Total": NaN
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 5,
+        "group": "Alexandria Harmonizers",
+        "combined_total_scores": {
+            "MUS": 90.4,
+            "PER": 90.0,
+            "SNG": 89.4,
+            "Total": 89.9
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 90.4,
+                    "PER": 90.0,
+                    "SNG": 89.4,
+                    "Total": 89.9
+                },
+                "songs": [
+                    {
+                        "title": "But The World Goes \u00e2\u0080\u0098Round [Kevin Keller]",
+                        "scores": {
+                            "MUS": 89.8,
+                            "PER": 89.3,
+                            "SNG": 89.3,
+                            "Total": 89.4
+                        }
+                    },
+                    {
+                        "title": "Lullaby Of Broadway (from Gold Diggers) [David Wright]",
+                        "scores": {
+                            "MUS": 91.0,
+                            "PER": 90.8,
+                            "SNG": 89.5,
+                            "Total": 90.4
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 6,
+        "group": "Fog City Singers",
+        "combined_total_scores": {
+            "MUS": 88.2,
+            "PER": 87.7,
+            "SNG": 88.3,
+            "Total": 88.0
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 88.2,
+                    "PER": 87.7,
+                    "SNG": 88.3,
+                    "Total": 88.0
+                },
+                "songs": [
+                    {
+                        "title": "Skyfall [Theo Hicks]",
+                        "scores": {
+                            "MUS": 88.8,
+                            "PER": 88.3,
+                            "SNG": 88.8,
+                            "Total": 88.6
+                        }
+                    },
+                    {
+                        "title": "Corner Of The Sky (from Pippin) [Theo Hicks]",
+                        "scores": {
+                            "MUS": 87.5,
+                            "PER": 87.0,
+                            "SNG": 87.8,
+                            "Total": 87.4
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 7,
+        "group": "City Lights Chorus",
+        "combined_total_scores": {
+            "MUS": 88.2,
+            "PER": 87.4,
+            "SNG": 88.0,
+            "Total": 87.8
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 88.2,
+                    "PER": 87.4,
+                    "SNG": 88.0,
+                    "Total": 87.8
+                },
+                "songs": [
+                    {
+                        "title": "All I Ask [Kohl Kitzmiller]",
+                        "scores": {
+                            "MUS": 88.5,
+                            "PER": 87.8,
+                            "SNG": 89.0,
+                            "Total": 88.4
+                        }
+                    },
+                    {
+                        "title": "Take A Look At Us Now (from Lyle, Lyle, Crocodile) [Kohl Kitzmiller]",
+                        "scores": {
+                            "MUS": 87.8,
+                            "PER": 87.0,
+                            "SNG": 87.0,
+                            "Total": 87.3
+                        }
+                    },
+                    {
+                        "title": NaN,
+                        "scores": {
+                            "MUS": NaN,
+                            "PER": NaN,
+                            "SNG": NaN,
+                            "Total": NaN
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 8,
+        "group": "Sound of The Rockies",
+        "combined_total_scores": {
+            "MUS": 87.3,
+            "PER": 84.5,
+            "SNG": 87.2,
+            "Total": 86.3
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 87.3,
+                    "PER": 84.5,
+                    "SNG": 87.2,
+                    "Total": 86.3
+                },
+                "songs": [
+                    {
+                        "title": "Amazing [Dan Wessler]",
+                        "scores": {
+                            "MUS": 86.8,
+                            "PER": 85.3,
+                            "SNG": 87.3,
+                            "Total": 86.4
+                        }
+                    },
+                    {
+                        "title": "Every Breath You Take (Parody) [Aaron Dale]",
+                        "scores": {
+                            "MUS": 87.8,
+                            "PER": 83.8,
+                            "SNG": 87.0,
+                            "Total": 86.2
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 9,
+        "group": "Visions of Harmony",
+        "combined_total_scores": {
+            "MUS": 85.4,
+            "PER": 85.5,
+            "SNG": 86.3,
+            "Total": 85.7
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 85.4,
+                    "PER": 85.5,
+                    "SNG": 86.3,
+                    "Total": 85.7
+                },
+                "songs": [
+                    {
+                        "title": "When October Goes [Kevin Keller]",
+                        "scores": {
+                            "MUS": 85.5,
+                            "PER": 85.3,
+                            "SNG": 86.8,
+                            "Total": 85.8
+                        }
+                    },
+                    {
+                        "title": "Somebody To Love [Kevin Keller]",
+                        "scores": {
+                            "MUS": 85.3,
+                            "PER": 85.8,
+                            "SNG": 85.8,
+                            "Total": 85.6
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 10,
+        "group": "Space City Sound",
+        "combined_total_scores": {
+            "MUS": 85.7,
+            "PER": 86.2,
+            "SNG": 85.0,
+            "Total": 85.6
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 85.7,
+                    "PER": 86.2,
+                    "SNG": 85.0,
+                    "Total": 85.6
+                },
+                "songs": [
+                    {
+                        "title": "A Summer In Ohio [Patrick McAlexander]",
+                        "scores": {
+                            "MUS": 85.3,
+                            "PER": 85.5,
+                            "SNG": 85.0,
+                            "Total": 85.3
+                        }
+                    },
+                    {
+                        "title": "When I Grow Up (from Matilda) [Patrick McAlexander]",
+                        "scores": {
+                            "MUS": 86.0,
+                            "PER": 86.8,
+                            "SNG": 85.0,
+                            "Total": 85.9
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 11,
+        "group": "Parkside Melody",
+        "combined_total_scores": {
+            "MUS": 85.3,
+            "PER": 85.2,
+            "SNG": 85.4,
+            "Total": 85.3
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 85.3,
+                    "PER": 85.2,
+                    "SNG": 85.4,
+                    "Total": 85.3
+                },
+                "songs": [
+                    {
+                        "title": "Dreamer [Melody Hine]",
+                        "scores": {
+                            "MUS": 84.5,
+                            "PER": 84.5,
+                            "SNG": 84.8,
+                            "Total": 84.6
+                        }
+                    },
+                    {
+                        "title": "Take It To The Limit [Melody Hine]",
+                        "scores": {
+                            "MUS": 86.0,
+                            "PER": 85.8,
+                            "SNG": 86.0,
+                            "Total": 85.9
+                        }
+                    },
+                    {
+                        "title": NaN,
+                        "scores": {
+                            "MUS": NaN,
+                            "PER": NaN,
+                            "SNG": NaN,
+                            "Total": NaN
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 12,
+        "group": "PDX Voices",
+        "combined_total_scores": {
+            "MUS": 84.2,
+            "PER": 84.7,
+            "SNG": 85.9,
+            "Total": 84.9
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 84.2,
+                    "PER": 84.7,
+                    "SNG": 85.9,
+                    "Total": 84.9
+                },
+                "songs": [
+                    {
+                        "title": "Beautiful/I Am What I Am [Melody Hine]",
+                        "scores": {
+                            "MUS": 85.0,
+                            "PER": 84.3,
+                            "SNG": 86.3,
+                            "Total": 85.2
+                        }
+                    },
+                    {
+                        "title": "I Wanna Dance With Somebody (Who Loves Me) [Kohl Kitzmiller]",
+                        "scores": {
+                            "MUS": 83.3,
+                            "PER": 85.0,
+                            "SNG": 85.5,
+                            "Total": 84.6
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 13,
+        "group": "The Recruits",
+        "combined_total_scores": {
+            "MUS": 85.5,
+            "PER": 84.0,
+            "SNG": 84.4,
+            "Total": 84.6
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 85.5,
+                    "PER": 84.0,
+                    "SNG": 84.4,
+                    "Total": 84.6
+                },
+                "songs": [
+                    {
+                        "title": "Never Never Land (from Peter Pan) [David Wright]",
+                        "scores": {
+                            "MUS": 85.5,
+                            "PER": 83.0,
+                            "SNG": 84.8,
+                            "Total": 84.4
+                        }
+                    },
+                    {
+                        "title": "Take It Up A Step (from Some Like It Hot) [David Wright]",
+                        "scores": {
+                            "MUS": 85.5,
+                            "PER": 85.0,
+                            "SNG": 84.0,
+                            "Total": 84.8
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 14,
+        "group": "Prism",
+        "combined_total_scores": {
+            "MUS": 83.9,
+            "PER": 84.5,
+            "SNG": 84.8,
+            "Total": 84.4
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 83.9,
+                    "PER": 84.5,
+                    "SNG": 84.8,
+                    "Total": 84.4
+                },
+                "songs": [
+                    {
+                        "title": "Let's Be Bad (from Smash) [Melody Hine]",
+                        "scores": {
+                            "MUS": 84.0,
+                            "PER": 84.8,
+                            "SNG": 85.3,
+                            "Total": 84.7
+                        }
+                    },
+                    {
+                        "title": "Tomorrow Is (Reprise)/Best Day Ever [Prism Chorus]",
+                        "scores": {
+                            "MUS": 83.8,
+                            "PER": 84.3,
+                            "SNG": 84.3,
+                            "Total": 84.1
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 15,
+        "group": "Southern Gateway Chorus",
+        "combined_total_scores": {
+            "MUS": 84.4,
+            "PER": 85.2,
+            "SNG": 82.8,
+            "Total": 84.1
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 84.4,
+                    "PER": 85.2,
+                    "SNG": 82.8,
+                    "Total": 84.1
+                },
+                "songs": [
+                    {
+                        "title": "Shrek Montage [Kevin Keller]",
+                        "scores": {
+                            "MUS": 83.8,
+                            "PER": 85.3,
+                            "SNG": 82.8,
+                            "Total": 83.9
+                        }
+                    },
+                    {
+                        "title": "Who'd I Be? (from Shrek The Musical) [Theo Hicks]",
+                        "scores": {
+                            "MUS": 85.0,
+                            "PER": 85.0,
+                            "SNG": 82.8,
+                            "Total": 84.3
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 16,
+        "group": "Great River Voices",
+        "combined_total_scores": {
+            "MUS": 83.9,
+            "PER": 84.7,
+            "SNG": 83.3,
+            "Total": 83.9
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 83.9,
+                    "PER": 84.7,
+                    "SNG": 83.3,
+                    "Total": 83.9
+                },
+                "songs": [
+                    {
+                        "title": "If I Can Dream [Tom Gentry]",
+                        "scores": {
+                            "MUS": 83.5,
+                            "PER": 84.8,
+                            "SNG": 83.3,
+                            "Total": 83.8
+                        }
+                    },
+                    {
+                        "title": "If I Never Knew You (from Pocahontas) [Theo Hicks]",
+                        "scores": {
+                            "MUS": 84.3,
+                            "PER": 84.5,
+                            "SNG": 83.3,
+                            "Total": 84.0
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 17,
+        "group": "Toronto Northern Lights",
+        "combined_total_scores": {
+            "MUS": 83.7,
+            "PER": 84.4,
+            "SNG": 83.3,
+            "Total": 83.8
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 83.7,
+                    "PER": 84.4,
+                    "SNG": 83.3,
+                    "Total": 83.8
+                },
+                "songs": [
+                    {
+                        "title": "It Could Happen To You [Steven Armstrong]",
+                        "scores": {
+                            "MUS": 83.5,
+                            "PER": 84.0,
+                            "SNG": 83.5,
+                            "Total": 83.7
+                        }
+                    },
+                    {
+                        "title": "How Do You Keep The Music Playing? (from Best Friends) [Andrew Carola...",
+                        "scores": {
+                            "MUS": 83.8,
+                            "PER": 84.8,
+                            "SNG": 83.0,
+                            "Total": 83.8
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 18,
+        "group": "Mixed Nuts",
+        "combined_total_scores": {
+            "MUS": 83.5,
+            "PER": 82.5,
+            "SNG": 84.2,
+            "Total": 83.4
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 83.5,
+                    "PER": 82.5,
+                    "SNG": 84.2,
+                    "Total": 83.4
+                },
+                "songs": [
+                    {
+                        "title": "Lately [Matt Gallagher]",
+                        "scores": {
+                            "MUS": 83.3,
+                            "PER": 82.0,
+                            "SNG": 84.0,
+                            "Total": 83.1
+                        }
+                    },
+                    {
+                        "title": "Footloose [Aaron Dale]",
+                        "scores": {
+                            "MUS": 83.8,
+                            "PER": 83.0,
+                            "SNG": 84.3,
+                            "Total": 83.7
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 19,
+        "group": "The White Rosettes",
+        "combined_total_scores": {
+            "MUS": 83.9,
+            "PER": 81.9,
+            "SNG": 83.3,
+            "Total": 83.0
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 83.9,
+                    "PER": 81.9,
+                    "SNG": 83.3,
+                    "Total": 83.0
+                },
+                "songs": [
+                    {
+                        "title": "It Only Takes A Moment (from Hello, Dolly!) [David Wright]",
+                        "scores": {
+                            "MUS": 84.3,
+                            "PER": 81.5,
+                            "SNG": 83.5,
+                            "Total": 83.1
+                        }
+                    },
+                    {
+                        "title": "The Night Has A Thousand Eyes [David Wright]",
+                        "scores": {
+                            "MUS": 83.5,
+                            "PER": 82.3,
+                            "SNG": 83.0,
+                            "Total": 82.9
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 20,
+        "group": "Vocal Revolution",
+        "combined_total_scores": {
+            "MUS": 83.0,
+            "PER": 83.0,
+            "SNG": 82.8,
+            "Total": 82.9
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 83.0,
+                    "PER": 83.0,
+                    "SNG": 82.8,
+                    "Total": 82.9
+                },
+                "songs": [
+                    {
+                        "title": "It Shouldn't Happen To A Dream [Cay Outerbridge]",
+                        "scores": {
+                            "MUS": 83.0,
+                            "PER": 83.3,
+                            "SNG": 82.5,
+                            "Total": 82.9
+                        }
+                    },
+                    {
+                        "title": "Old Devil Moon (from Finian's Rainbow) [Aaron Dale]",
+                        "scores": {
+                            "MUS": 83.0,
+                            "PER": 82.8,
+                            "SNG": 83.0,
+                            "Total": 82.9
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 21,
+        "group": "Vocal Confluence",
+        "combined_total_scores": {
+            "MUS": 82.3,
+            "PER": 82.3,
+            "SNG": 83.2,
+            "Total": 82.5
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 82.3,
+                    "PER": 82.3,
+                    "SNG": 83.2,
+                    "Total": 82.5
+                },
+                "songs": [
+                    {
+                        "title": "Beautiful [Kohl Kitzmiller]",
+                        "scores": {
+                            "MUS": 83.0,
+                            "PER": 82.5,
+                            "SNG": 83.0,
+                            "Total": 82.8
+                        }
+                    },
+                    {
+                        "title": "How Far I'll Go (from Moana) [Matt Gallagher]",
+                        "scores": {
+                            "MUS": 81.5,
+                            "PER": 82.0,
+                            "SNG": 83.3,
+                            "Total": 82.3
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 22,
+        "group": "Sound of Illinois",
+        "combined_total_scores": {
+            "MUS": 81.9,
+            "PER": 82.9,
+            "SNG": 82.5,
+            "Total": 82.4
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 81.9,
+                    "PER": 82.9,
+                    "SNG": 82.5,
+                    "Total": 82.4
+                },
+                "songs": [
+                    {
+                        "title": "Somewhere Out There (from An American Tail) [Brent Graham]",
+                        "scores": {
+                            "MUS": 82.0,
+                            "PER": 82.5,
+                            "SNG": 82.8,
+                            "Total": 82.4
+                        }
+                    },
+                    {
+                        "title": "Never Say Never (from An American Tail) [Dan Wessler]",
+                        "scores": {
+                            "MUS": 81.8,
+                            "PER": 83.3,
+                            "SNG": 82.3,
+                            "Total": 82.4
+                        }
+                    },
+                    {
+                        "title": NaN,
+                        "scores": {
+                            "MUS": NaN,
+                            "PER": NaN,
+                            "SNG": NaN,
+                            "Total": NaN
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 23,
+        "group": "Great Lakes Chorus",
+        "combined_total_scores": {
+            "MUS": 80.5,
+            "PER": 82.8,
+            "SNG": 81.7,
+            "Total": 81.6
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 80.5,
+                    "PER": 82.8,
+                    "SNG": 81.7,
+                    "Total": 81.6
+                },
+                "songs": [
+                    {
+                        "title": "Strangers Like Me (from Tarzan) [Kevin Keller]",
+                        "scores": {
+                            "MUS": 79.8,
+                            "PER": 83.0,
+                            "SNG": 82.5,
+                            "Total": 81.8
+                        }
+                    },
+                    {
+                        "title": "You\u00e2\u0080\u0099ll Be In My Heart (Kala's Lullaby) [Kevin Keller]",
+                        "scores": {
+                            "MUS": 81.3,
+                            "PER": 82.5,
+                            "SNG": 80.8,
+                            "Total": 81.5
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 24,
+        "group": "SmorgasChorus",
+        "combined_total_scores": {
+            "MUS": 81.7,
+            "PER": 81.5,
+            "SNG": 79.7,
+            "Total": 80.9
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 81.7,
+                    "PER": 81.5,
+                    "SNG": 79.7,
+                    "Total": 80.9
+                },
+                "songs": [
+                    {
+                        "title": "I Get Along Without You Very Well (Except Sometimes) [David Zimmerman]",
+                        "scores": {
+                            "MUS": 81.8,
+                            "PER": 81.3,
+                            "SNG": 80.0,
+                            "Total": 81.0
+                        }
+                    },
+                    {
+                        "title": "I Just Called To Say I Love You [Aaron Dale]",
+                        "scores": {
+                            "MUS": 81.5,
+                            "PER": 81.8,
+                            "SNG": 79.3,
+                            "Total": 80.8
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 25,
+        "group": "Voices United",
+        "combined_total_scores": {
+            "MUS": 81.2,
+            "PER": 80.4,
+            "SNG": 81.2,
+            "Total": 80.9
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 81.2,
+                    "PER": 80.4,
+                    "SNG": 81.2,
+                    "Total": 80.9
+                },
+                "songs": [
+                    {
+                        "title": "Both Sides Now [Cay Outerbridge]",
+                        "scores": {
+                            "MUS": 81.0,
+                            "PER": 80.3,
+                            "SNG": 81.0,
+                            "Total": 80.8
+                        }
+                    },
+                    {
+                        "title": "Astonishing [Melody Hine]",
+                        "scores": {
+                            "MUS": 81.3,
+                            "PER": 80.5,
+                            "SNG": 81.3,
+                            "Total": 81.0
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 26,
+        "group": "Heart of Carolina A Cappella",
+        "combined_total_scores": {
+            "MUS": 79.3,
+            "PER": 81.3,
+            "SNG": 80.7,
+            "Total": 80.4
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 79.3,
+                    "PER": 81.3,
+                    "SNG": 80.7,
+                    "Total": 80.4
+                },
+                "songs": [
+                    {
+                        "title": "Magic To Do (from Pippin) [Larry Triplett]",
+                        "scores": {
+                            "MUS": 78.5,
+                            "PER": 81.5,
+                            "SNG": 80.8,
+                            "Total": 80.3
+                        }
+                    },
+                    {
+                        "title": "Corner Of The Sky (from Pippin) [William Adams]",
+                        "scores": {
+                            "MUS": 80.0,
+                            "PER": 81.0,
+                            "SNG": 80.5,
+                            "Total": 80.5
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 27,
+        "group": "Southwest Vocal Alliance",
+        "combined_total_scores": {
+            "MUS": 80.9,
+            "PER": 79.9,
+            "SNG": 80.2,
+            "Total": 80.3
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 80.9,
+                    "PER": 79.9,
+                    "SNG": 80.2,
+                    "Total": 80.3
+                },
+                "songs": [
+                    {
+                        "title": "This Time Around [Kohl Kitzmiller]",
+                        "scores": {
+                            "MUS": 81.3,
+                            "PER": 80.0,
+                            "SNG": 80.8,
+                            "Total": 80.7
+                        }
+                    },
+                    {
+                        "title": "Somebody To Love [Kevin Keller]",
+                        "scores": {
+                            "MUS": 80.5,
+                            "PER": 79.8,
+                            "SNG": 79.5,
+                            "Total": 79.9
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 28,
+        "group": "Dream Chorus - Clancy",
+        "combined_total_scores": {
+            "MUS": 81.0,
+            "PER": 77.5,
+            "SNG": 81.3,
+            "Total": 79.9
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 81.0,
+                    "PER": 77.5,
+                    "SNG": 81.3,
+                    "Total": 79.9
+                },
+                "songs": [
+                    {
+                        "title": "It's A Grand Night For Singing (from State Fair) [Peter Rupay]",
+                        "scores": {
+                            "MUS": 80.3,
+                            "PER": 77.0,
+                            "SNG": 81.5,
+                            "Total": 79.6
+                        }
+                    },
+                    {
+                        "title": "Do I Love You? (from DuBarry Was A Lady) [Brent Graham]",
+                        "scores": {
+                            "MUS": 81.8,
+                            "PER": 78.0,
+                            "SNG": 81.0,
+                            "Total": 80.3
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 29,
+        "group": "Sound by Southwest",
+        "combined_total_scores": {
+            "MUS": 79.7,
+            "PER": 81.2,
+            "SNG": 78.0,
+            "Total": 79.6
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 79.7,
+                    "PER": 81.2,
+                    "SNG": 78.0,
+                    "Total": 79.6
+                },
+                "songs": [
+                    {
+                        "title": "We Could Be Falling In Love [Dom Finetti]",
+                        "scores": {
+                            "MUS": 79.8,
+                            "PER": 81.5,
+                            "SNG": 78.5,
+                            "Total": 79.9
+                        }
+                    },
+                    {
+                        "title": "Softly, As I Leave You [Brent Graham]",
+                        "scores": {
+                            "MUS": 79.5,
+                            "PER": 80.8,
+                            "SNG": 77.5,
+                            "Total": 79.3
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 30,
+        "group": "Harbourtown Sound",
+        "combined_total_scores": {
+            "MUS": 79.2,
+            "PER": 80.3,
+            "SNG": 77.5,
+            "Total": 79.0
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 79.2,
+                    "PER": 80.3,
+                    "SNG": 77.5,
+                    "Total": 79.0
+                },
+                "songs": [
+                    {
+                        "title": "Always On My Mind [Andrew Carolan]",
+                        "scores": {
+                            "MUS": 80.0,
+                            "PER": 80.0,
+                            "SNG": 78.3,
+                            "Total": 79.4
+                        }
+                    },
+                    {
+                        "title": "Cleveland Rocks Medley [Tom Mifflin]",
+                        "scores": {
+                            "MUS": 78.3,
+                            "PER": 80.5,
+                            "SNG": 76.8,
+                            "Total": 78.5
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 31,
+        "group": "Pacific Coast Harmony",
+        "combined_total_scores": {
+            "MUS": 79.4,
+            "PER": 78.7,
+            "SNG": 78.0,
+            "Total": 78.7
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 79.4,
+                    "PER": 78.7,
+                    "SNG": 78.0,
+                    "Total": 78.7
+                },
+                "songs": [
+                    {
+                        "title": "I Love Being Here With You [Aaron Dale]",
+                        "scores": {
+                            "MUS": 79.3,
+                            "PER": 78.5,
+                            "SNG": 78.0,
+                            "Total": 78.6
+                        }
+                    },
+                    {
+                        "title": "Like I'm Gonna Lose You [Jeremey Johnson]",
+                        "scores": {
+                            "MUS": 79.5,
+                            "PER": 78.8,
+                            "SNG": 78.0,
+                            "Total": 78.8
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 32,
+        "group": "Harmonic Collective",
+        "combined_total_scores": {
+            "MUS": 77.2,
+            "PER": 78.7,
+            "SNG": 76.9,
+            "Total": 77.5
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 77.2,
+                    "PER": 78.7,
+                    "SNG": 76.9,
+                    "Total": 77.5
+                },
+                "songs": [
+                    {
+                        "title": "Desperado [Tom Gentry]",
+                        "scores": {
+                            "MUS": 76.5,
+                            "PER": 78.8,
+                            "SNG": 76.3,
+                            "Total": 77.2
+                        }
+                    },
+                    {
+                        "title": "Taking A Chance On Love [Tom Gentry]",
+                        "scores": {
+                            "MUS": 77.8,
+                            "PER": 78.5,
+                            "SNG": 77.5,
+                            "Total": 77.9
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 33,
+        "group": "RSVP",
+        "combined_total_scores": {
+            "MUS": 76.3,
+            "PER": 78.3,
+            "SNG": 75.9,
+            "Total": 76.8
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 76.3,
+                    "PER": 78.3,
+                    "SNG": 75.9,
+                    "Total": 76.8
+                },
+                "songs": [
+                    {
+                        "title": "All The Way (from The Joker Is Wild) [Tom Gentry]",
+                        "scores": {
+                            "MUS": 76.8,
+                            "PER": 78.0,
+                            "SNG": 76.5,
+                            "Total": 77.1
+                        }
+                    },
+                    {
+                        "title": "She Didn't Say No [Val Hicks]",
+                        "scores": {
+                            "MUS": 75.8,
+                            "PER": 78.5,
+                            "SNG": 75.3,
+                            "Total": 76.5
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 34,
+        "group": "Dream Chorus - Miller",
+        "combined_total_scores": {
+            "MUS": 76.2,
+            "PER": 76.0,
+            "SNG": 75.2,
+            "Total": 75.8
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 76.2,
+                    "PER": 76.0,
+                    "SNG": 75.2,
+                    "Total": 75.8
+                },
+                "songs": [
+                    {
+                        "title": "Look For The Light (from Only Murders In The Building) [Justin Miller]",
+                        "scores": {
+                            "MUS": 78.0,
+                            "PER": 76.3,
+                            "SNG": 76.3,
+                            "Total": 76.8
+                        }
+                    },
+                    {
+                        "title": "Tain't Nobody's Biz-ness If I Do [Melody Hine]",
+                        "scores": {
+                            "MUS": 74.3,
+                            "PER": 75.8,
+                            "SNG": 74.0,
+                            "Total": 74.7
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "placement": 35,
+        "group": "Midwest Vocal Express",
+        "combined_total_scores": {
+            "MUS": 73.8,
+            "PER": 78.7,
+            "SNG": 74.9,
+            "Total": 75.8
+        },
+        "rounds": {
+            "Finals": {
+                "scores": {
+                    "MUS": 73.8,
+                    "PER": 78.7,
+                    "SNG": 74.9,
+                    "Total": 75.8
+                },
+                "songs": [
+                    {
+                        "title": "Sweet Terrain [Bryan Ziegler]",
+                        "scores": {
+                            "MUS": 75.5,
+                            "PER": 79.3,
+                            "SNG": 76.3,
+                            "Total": 77.0
+                        }
+                    },
+                    {
+                        "title": "Gilligan's Hike [Bryan Ziegler]",
+                        "scores": {
+                            "MUS": 72.0,
+                            "PER": 78.0,
+                            "SNG": 73.5,
+                            "Total": 74.5
+                        }
+                    }
+                ]
+            }
+        }
+    }
+]

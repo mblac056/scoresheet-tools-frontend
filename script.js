@@ -134,3 +134,23 @@ convertButton.addEventListener('click', async () => {
     convertButton.appendChild(spinner);
   }
 });
+
+// About panel functionality
+document.getElementById('about-button').addEventListener('click', function() {
+  document.getElementById('side-panel').classList.add('open');
+});
+
+document.getElementById('close-button').addEventListener('click', function() {
+  document.getElementById('side-panel').classList.remove('open');
+});
+
+// Close panel when clicking outside
+document.addEventListener('click', function(event) {
+  const sidePanel = document.getElementById('side-panel');
+  const aboutButton = document.getElementById('about-button');
+  
+  // Check if click is outside both the panel and the about button
+  if (!sidePanel.contains(event.target) && event.target !== aboutButton) {
+    sidePanel.classList.remove('open');
+  }
+});
