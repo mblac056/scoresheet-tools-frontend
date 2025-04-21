@@ -159,23 +159,39 @@ a {
 }
 
 .convert-button {
-  background: var(--primary);
+  background: transparent;
   border: none;
   padding: 0.75rem 2rem;
-  border-radius: 8px;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-family: 'Roboto Slab', system-ui, -apple-system, sans-serif;
   cursor: pointer;
   transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  position: relative;
+}
+
+.convert-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--primary);
+  z-index: -1;
+  transform: rotate(-2deg) skew(-10deg);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
 
 .convert-button:hover {
-  opacity: 0.9;
   transform: translateY(-1px);
+}
+
+.convert-button:hover::before {
+  background-color: var(--primary-muted);
 }
 
 .convert-button .arrow {
