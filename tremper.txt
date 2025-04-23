@@ -1,35 +1,36 @@
-The Westminster Chorus	FWD	95.6	2295
-Heralds of Harmony	SUN	93.8	2251
-Gotham	MAD	93.5	2244
-Parkside Harmony	MAD	93.1	2234
-Alexandria Harmonizers	MAD	89.9	2158
-Fog City Singers	FWD	88.0	2112
-City Lights Chorus	PIO	87.8	2108
-Sound of The Rockies	RMD	86.3	2071
-Visions of Harmony	CSD	85.7	2057
-Space City Sound	SWD	85.6	2054
-Parkside Melody	MAD	85.3	2046
-PDX Voices	EVG	84.9	2037
-The Recruits	CSD	84.6	2031
-Prism	SWD	84.4	2025
-Southern Gateway Chorus	JAD	84.1	2018
-Great River Voices	CAR	83.9	2014
-Toronto Northern Lights	ONT	83.8	2010
-Mixed Nuts	Holland Harmony	83.4	2001
-The White Rosettes	LABBS	83.0	1992
-Vocal Revolution	NED	82.9	1990
-Vocal Confluence	JAD	82.5	1981
-Sound of Illinois	ILL	82.4	1978
-Great Lakes Chorus	PIO	81.6	1959
-SmorgasChorus	CSD	80.9	1942
-Voices United	NED	80.9	1941
-Heart of Carolina A Cappella	NSC	80.4	1929
-Southwest Vocal Alliance	FWD	80.3	1927
-Dream Chorus - Clancy	BHS	79.9	1918
-Sound by Southwest	SWD	79.6	1910
-Harbourtown Sound	ONT	79.0	1895
-Pacific Coast Harmony	FWD	78.7	1888
-Harmonic Collective	SLD	77.5	1861
-RSVP	SHD	76.8	1843
-Dream Chorus - Miller	BHS	75.8	1818
-Midwest Vocal Express	LOL	75.8	1818
+Group	Representing	District	Total Score	On Stage	Total Points
+The Westminster Chorus	Westminster, CA	FWD	95.6	90	2295
+Heralds of Harmony	Tampa, FL	SUN	93.8	114	2251
+Gotham	Hell's Kitchen, NY	MAD	93.5	98	2244
+Parkside Harmony	Hershey, PA	MAD	93.1	54	2234
+Alexandria Harmonizers	Alexandria, VA	MAD	89.9	60	2158
+Fog City Singers	Barbary Coast, CA	FWD	88.0	46	2112
+City Lights Chorus	The Motor City Metro, MI	PIO	87.8	51	2108
+Sound of The Rockies	Denver Mile High, CO	RMD	86.3	70	2071
+Visions of Harmony	St. Charles, MO	CSD	85.7	61	2057
+Space City Sound	Houston Metro Area, TX	SWD	85.6	45	2054
+Parkside Melody	Hershey, PA	MAD	85.3	28	2046
+PDX Voices	Portland, OR	EVG	84.9	34	2037
+The Recruits	St. Charles, MO	CSD	84.6	32	2031
+Prism	Town North Plano, TX	SWD	84.4	62	2025
+Southern Gateway Chorus	Western Hills	JAD	84.1	57	2018
+Great River Voices	Northern Kentucky, KY	CAR	83.9	39	2014
+Toronto Northern Lights	Toronto, ON	ONT	83.8	36	2010
+Mixed Nuts	Holland Harmony	Holland Harmony	83.4	40	2001
+The White Rosettes	Leeds, UK	LABBS	83.0	56	1992
+Vocal Revolution	Greater Boston, MA	NED	82.9	37	1990
+Vocal Confluence	Pittsburgh Metro, PA	JAD	82.5	46	1981
+Sound of Illinois	Bloomington, IL	ILL	82.4	52	1978
+Great Lakes Chorus	Grand Rapids, MI	PIO	81.6	47	1959
+SmorgasChorus	South Central Kansas, KS	CSD	80.9	36	1942
+Voices United	Southern New England	NED	80.9	56	1941
+Heart of Carolina A Cappella	Central Carolina	NSC	80.4	41	1929
+Southwest Vocal Alliance	Maricopa County, AZ	FWD	80.3	37	1927
+Dream Chorus - Clancy	Barbershop Harmony Society	BHS	79.9	43	1918
+Sound by Southwest	San Antonio, TX	SWD	79.6	27	1910
+Harbourtown Sound	Hamilton, ON	ONT	79.0	56	1895
+Pacific Coast Harmony	La Jolla, CA	FWD	78.7	36	1888
+Harmonic Collective	Liverpool, NY	SLD	77.5	25	1861
+RSVP	Germantown, TN	SHD	76.8	22	1843
+Dream Chorus - Miller	Barbershop Harmony Society	BHS	75.8	43	1818
+Midwest Vocal Express	Greendale, WI	LOL	75.8	36	1818
