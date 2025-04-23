@@ -2,11 +2,13 @@
     {
         "placement": 1,
         "group": "The Westminster Chorus",
+        "district": "FWD",
         "combined_total_scores": {
             "MUS": 96.8,
             "PER": 94.0,
             "SNG": 96.2,
-            "Total": 95.6
+            "Total": 95.6,
+            "Points": 2295.0
         },
         "rounds": {
             "Finals": {
@@ -14,7 +16,8 @@
                     "MUS": 96.8,
                     "PER": 94.0,
                     "SNG": 96.2,
-                    "Total": 95.6
+                    "Total": 95.6,
+                    "Points": 2295.0
                 },
                 "songs": [
                     {
@@ -42,11 +45,13 @@
     {
         "placement": 2,
         "group": "Heralds of Harmony",
+        "district": "SUN",
         "combined_total_scores": {
             "MUS": 95.0,
             "PER": 93.4,
             "SNG": 93.0,
-            "Total": 93.8
+            "Total": 93.8,
+            "Points": 2251.0
         },
         "rounds": {
             "Finals": {
@@ -54,7 +59,8 @@
                     "MUS": 95.0,
                     "PER": 93.4,
                     "SNG": 93.0,
-                    "Total": 93.8
+                    "Total": 93.8,
+                    "Points": 2251.0
                 },
                 "songs": [
                     {
@@ -82,11 +88,13 @@
     {
         "placement": 3,
         "group": "Gotham",
+        "district": "MAD",
         "combined_total_scores": {
             "MUS": 93.0,
             "PER": 94.0,
             "SNG": 93.5,
-            "Total": 93.5
+            "Total": 93.5,
+            "Points": 2244.0
         },
         "rounds": {
             "Finals": {
@@ -94,7 +102,8 @@
                     "MUS": 93.0,
                     "PER": 94.0,
                     "SNG": 93.5,
-                    "Total": 93.5
+                    "Total": 93.5,
+                    "Points": 2244.0
                 },
                 "songs": [
                     {
@@ -122,11 +131,13 @@
     {
         "placement": 4,
         "group": "Parkside Harmony",
+        "district": "MAD",
         "combined_total_scores": {
             "MUS": 93.7,
             "PER": 93.5,
             "SNG": 92.2,
-            "Total": 93.1
+            "Total": 93.1,
+            "Points": 2234.0
         },
         "rounds": {
             "Finals": {
@@ -134,7 +145,8 @@
                     "MUS": 93.7,
                     "PER": 93.5,
                     "SNG": 92.2,
-                    "Total": 93.1
+                    "Total": 93.1,
+                    "Points": 2234.0
                 },
                 "songs": [
                     {
@@ -154,15 +166,6 @@
                             "SNG": 91.5,
                             "Total": 92.9
                         }
-                    },
-                    {
-                        "title": NaN,
-                        "scores": {
-                            "MUS": NaN,
-                            "PER": NaN,
-                            "SNG": NaN,
-                            "Total": NaN
-                        }
                     }
                 ]
             }
@@ -171,11 +174,13 @@
     {
         "placement": 5,
         "group": "Alexandria Harmonizers",
+        "district": "MAD",
         "combined_total_scores": {
             "MUS": 90.4,
             "PER": 90.0,
             "SNG": 89.4,
-            "Total": 89.9
+            "Total": 89.9,
+            "Points": 2158.0
         },
         "rounds": {
             "Finals": {
@@ -183,7 +188,8 @@
                     "MUS": 90.4,
                     "PER": 90.0,
                     "SNG": 89.4,
-                    "Total": 89.9
+                    "Total": 89.9,
+                    "Points": 2158.0
                 },
                 "songs": [
                     {
@@ -211,11 +217,13 @@
     {
         "placement": 6,
         "group": "Fog City Singers",
+        "district": "FWD",
         "combined_total_scores": {
             "MUS": 88.2,
             "PER": 87.7,
             "SNG": 88.3,
-            "Total": 88.0
+            "Total": 88.0,
+            "Points": 2112.0
         },
         "rounds": {
             "Finals": {
@@ -223,7 +231,8 @@
                     "MUS": 88.2,
                     "PER": 87.7,
                     "SNG": 88.3,
-                    "Total": 88.0
+                    "Total": 88.0,
+                    "Points": 2112.0
                 },
                 "songs": [
                     {
@@ -251,11 +260,13 @@
     {
         "placement": 7,
         "group": "City Lights Chorus",
+        "district": "PIO",
         "combined_total_scores": {
             "MUS": 88.2,
             "PER": 87.4,
             "SNG": 88.0,
-            "Total": 87.8
+            "Total": 87.8,
+            "Points": 2108.0
         },
         "rounds": {
             "Finals": {
@@ -263,7 +274,8 @@
                     "MUS": 88.2,
                     "PER": 87.4,
                     "SNG": 88.0,
-                    "Total": 87.8
+                    "Total": 87.8,
+                    "Points": 2108.0
                 },
                 "songs": [
                     {
@@ -283,15 +295,6 @@
                             "SNG": 87.0,
                             "Total": 87.3
                         }
-                    },
-                    {
-                        "title": NaN,
-                        "scores": {
-                            "MUS": NaN,
-                            "PER": NaN,
-                            "SNG": NaN,
-                            "Total": NaN
-                        }
                     }
                 ]
             }
@@ -300,11 +303,13 @@
     {
         "placement": 8,
         "group": "Sound of The Rockies",
+        "district": "RMD",
         "combined_total_scores": {
             "MUS": 87.3,
             "PER": 84.5,
             "SNG": 87.2,
-            "Total": 86.3
+            "Total": 86.3,
+            "Points": 2071.0
         },
         "rounds": {
             "Finals": {
@@ -312,7 +317,8 @@
                     "MUS": 87.3,
                     "PER": 84.5,
                     "SNG": 87.2,
-                    "Total": 86.3
+                    "Total": 86.3,
+                    "Points": 2071.0
                 },
                 "songs": [
                     {
@@ -340,11 +346,13 @@
     {
         "placement": 9,
         "group": "Visions of Harmony",
+        "district": "CSD",
         "combined_total_scores": {
             "MUS": 85.4,
             "PER": 85.5,
             "SNG": 86.3,
-            "Total": 85.7
+            "Total": 85.7,
+            "Points": 2057.0
         },
         "rounds": {
             "Finals": {
@@ -352,7 +360,8 @@
                     "MUS": 85.4,
                     "PER": 85.5,
                     "SNG": 86.3,
-                    "Total": 85.7
+                    "Total": 85.7,
+                    "Points": 2057.0
                 },
                 "songs": [
                     {
@@ -380,11 +389,13 @@
     {
         "placement": 10,
         "group": "Space City Sound",
+        "district": "SWD",
         "combined_total_scores": {
             "MUS": 85.7,
             "PER": 86.2,
             "SNG": 85.0,
-            "Total": 85.6
+            "Total": 85.6,
+            "Points": 2054.0
         },
         "rounds": {
             "Finals": {
@@ -392,7 +403,8 @@
                     "MUS": 85.7,
                     "PER": 86.2,
                     "SNG": 85.0,
-                    "Total": 85.6
+                    "Total": 85.6,
+                    "Points": 2054.0
                 },
                 "songs": [
                     {
@@ -420,11 +432,13 @@
     {
         "placement": 11,
         "group": "Parkside Melody",
+        "district": "MAD",
         "combined_total_scores": {
             "MUS": 85.3,
             "PER": 85.2,
             "SNG": 85.4,
-            "Total": 85.3
+            "Total": 85.3,
+            "Points": 2046.0
         },
         "rounds": {
             "Finals": {
@@ -432,7 +446,8 @@
                     "MUS": 85.3,
                     "PER": 85.2,
                     "SNG": 85.4,
-                    "Total": 85.3
+                    "Total": 85.3,
+                    "Points": 2046.0
                 },
                 "songs": [
                     {
@@ -452,15 +467,6 @@
                             "SNG": 86.0,
                             "Total": 85.9
                         }
-                    },
-                    {
-                        "title": NaN,
-                        "scores": {
-                            "MUS": NaN,
-                            "PER": NaN,
-                            "SNG": NaN,
-                            "Total": NaN
-                        }
                     }
                 ]
             }
@@ -469,11 +475,13 @@
     {
         "placement": 12,
         "group": "PDX Voices",
+        "district": "EVG",
         "combined_total_scores": {
             "MUS": 84.2,
             "PER": 84.7,
             "SNG": 85.9,
-            "Total": 84.9
+            "Total": 84.9,
+            "Points": 2037.0
         },
         "rounds": {
             "Finals": {
@@ -481,7 +489,8 @@
                     "MUS": 84.2,
                     "PER": 84.7,
                     "SNG": 85.9,
-                    "Total": 84.9
+                    "Total": 84.9,
+                    "Points": 2037.0
                 },
                 "songs": [
                     {
@@ -509,11 +518,13 @@
     {
         "placement": 13,
         "group": "The Recruits",
+        "district": "CSD",
         "combined_total_scores": {
             "MUS": 85.5,
             "PER": 84.0,
             "SNG": 84.4,
-            "Total": 84.6
+            "Total": 84.6,
+            "Points": 2031.0
         },
         "rounds": {
             "Finals": {
@@ -521,7 +532,8 @@
                     "MUS": 85.5,
                     "PER": 84.0,
                     "SNG": 84.4,
-                    "Total": 84.6
+                    "Total": 84.6,
+                    "Points": 2031.0
                 },
                 "songs": [
                     {
@@ -549,11 +561,13 @@
     {
         "placement": 14,
         "group": "Prism",
+        "district": "SWD",
         "combined_total_scores": {
             "MUS": 83.9,
             "PER": 84.5,
             "SNG": 84.8,
-            "Total": 84.4
+            "Total": 84.4,
+            "Points": 2025.0
         },
         "rounds": {
             "Finals": {
@@ -561,7 +575,8 @@
                     "MUS": 83.9,
                     "PER": 84.5,
                     "SNG": 84.8,
-                    "Total": 84.4
+                    "Total": 84.4,
+                    "Points": 2025.0
                 },
                 "songs": [
                     {
@@ -589,11 +604,13 @@
     {
         "placement": 15,
         "group": "Southern Gateway Chorus",
+        "district": "JAD",
         "combined_total_scores": {
             "MUS": 84.4,
             "PER": 85.2,
             "SNG": 82.8,
-            "Total": 84.1
+            "Total": 84.1,
+            "Points": 2018.0
         },
         "rounds": {
             "Finals": {
@@ -601,7 +618,8 @@
                     "MUS": 84.4,
                     "PER": 85.2,
                     "SNG": 82.8,
-                    "Total": 84.1
+                    "Total": 84.1,
+                    "Points": 2018.0
                 },
                 "songs": [
                     {
@@ -629,11 +647,13 @@
     {
         "placement": 16,
         "group": "Great River Voices",
+        "district": "CAR",
         "combined_total_scores": {
             "MUS": 83.9,
             "PER": 84.7,
             "SNG": 83.3,
-            "Total": 83.9
+            "Total": 83.9,
+            "Points": 2014.0
         },
         "rounds": {
             "Finals": {
@@ -641,7 +661,8 @@
                     "MUS": 83.9,
                     "PER": 84.7,
                     "SNG": 83.3,
-                    "Total": 83.9
+                    "Total": 83.9,
+                    "Points": 2014.0
                 },
                 "songs": [
                     {
@@ -669,11 +690,13 @@
     {
         "placement": 17,
         "group": "Toronto Northern Lights",
+        "district": "ONT",
         "combined_total_scores": {
             "MUS": 83.7,
             "PER": 84.4,
             "SNG": 83.3,
-            "Total": 83.8
+            "Total": 83.8,
+            "Points": 2010.0
         },
         "rounds": {
             "Finals": {
@@ -681,7 +704,8 @@
                     "MUS": 83.7,
                     "PER": 84.4,
                     "SNG": 83.3,
-                    "Total": 83.8
+                    "Total": 83.8,
+                    "Points": 2010.0
                 },
                 "songs": [
                     {
@@ -709,11 +733,13 @@
     {
         "placement": 18,
         "group": "Mixed Nuts",
+        "district": "Holland Harmony",
         "combined_total_scores": {
             "MUS": 83.5,
             "PER": 82.5,
             "SNG": 84.2,
-            "Total": 83.4
+            "Total": 83.4,
+            "Points": 2001.0
         },
         "rounds": {
             "Finals": {
@@ -721,7 +747,8 @@
                     "MUS": 83.5,
                     "PER": 82.5,
                     "SNG": 84.2,
-                    "Total": 83.4
+                    "Total": 83.4,
+                    "Points": 2001.0
                 },
                 "songs": [
                     {
@@ -749,11 +776,13 @@
     {
         "placement": 19,
         "group": "The White Rosettes",
+        "district": "LABBS",
         "combined_total_scores": {
             "MUS": 83.9,
             "PER": 81.9,
             "SNG": 83.3,
-            "Total": 83.0
+            "Total": 83.0,
+            "Points": 1992.0
         },
         "rounds": {
             "Finals": {
@@ -761,7 +790,8 @@
                     "MUS": 83.9,
                     "PER": 81.9,
                     "SNG": 83.3,
-                    "Total": 83.0
+                    "Total": 83.0,
+                    "Points": 1992.0
                 },
                 "songs": [
                     {
@@ -789,11 +819,13 @@
     {
         "placement": 20,
         "group": "Vocal Revolution",
+        "district": "NED",
         "combined_total_scores": {
             "MUS": 83.0,
             "PER": 83.0,
             "SNG": 82.8,
-            "Total": 82.9
+            "Total": 82.9,
+            "Points": 1990.0
         },
         "rounds": {
             "Finals": {
@@ -801,7 +833,8 @@
                     "MUS": 83.0,
                     "PER": 83.0,
                     "SNG": 82.8,
-                    "Total": 82.9
+                    "Total": 82.9,
+                    "Points": 1990.0
                 },
                 "songs": [
                     {
@@ -829,11 +862,13 @@
     {
         "placement": 21,
         "group": "Vocal Confluence",
+        "district": "JAD",
         "combined_total_scores": {
             "MUS": 82.3,
             "PER": 82.3,
             "SNG": 83.2,
-            "Total": 82.5
+            "Total": 82.5,
+            "Points": 1981.0
         },
         "rounds": {
             "Finals": {
@@ -841,7 +876,8 @@
                     "MUS": 82.3,
                     "PER": 82.3,
                     "SNG": 83.2,
-                    "Total": 82.5
+                    "Total": 82.5,
+                    "Points": 1981.0
                 },
                 "songs": [
                     {
@@ -869,11 +905,13 @@
     {
         "placement": 22,
         "group": "Sound of Illinois",
+        "district": "ILL",
         "combined_total_scores": {
             "MUS": 81.9,
             "PER": 82.9,
             "SNG": 82.5,
-            "Total": 82.4
+            "Total": 82.4,
+            "Points": 1978.0
         },
         "rounds": {
             "Finals": {
@@ -881,7 +919,8 @@
                     "MUS": 81.9,
                     "PER": 82.9,
                     "SNG": 82.5,
-                    "Total": 82.4
+                    "Total": 82.4,
+                    "Points": 1978.0
                 },
                 "songs": [
                     {
@@ -901,15 +940,6 @@
                             "SNG": 82.3,
                             "Total": 82.4
                         }
-                    },
-                    {
-                        "title": NaN,
-                        "scores": {
-                            "MUS": NaN,
-                            "PER": NaN,
-                            "SNG": NaN,
-                            "Total": NaN
-                        }
                     }
                 ]
             }
@@ -918,11 +948,13 @@
     {
         "placement": 23,
         "group": "Great Lakes Chorus",
+        "district": "PIO",
         "combined_total_scores": {
             "MUS": 80.5,
             "PER": 82.8,
             "SNG": 81.7,
-            "Total": 81.6
+            "Total": 81.6,
+            "Points": 1959.0
         },
         "rounds": {
             "Finals": {
@@ -930,7 +962,8 @@
                     "MUS": 80.5,
                     "PER": 82.8,
                     "SNG": 81.7,
-                    "Total": 81.6
+                    "Total": 81.6,
+                    "Points": 1959.0
                 },
                 "songs": [
                     {
@@ -958,11 +991,13 @@
     {
         "placement": 24,
         "group": "SmorgasChorus",
+        "district": "CSD",
         "combined_total_scores": {
             "MUS": 81.7,
             "PER": 81.5,
             "SNG": 79.7,
-            "Total": 80.9
+            "Total": 80.9,
+            "Points": 1942.0
         },
         "rounds": {
             "Finals": {
@@ -970,7 +1005,8 @@
                     "MUS": 81.7,
                     "PER": 81.5,
                     "SNG": 79.7,
-                    "Total": 80.9
+                    "Total": 80.9,
+                    "Points": 1942.0
                 },
                 "songs": [
                     {
@@ -998,11 +1034,13 @@
     {
         "placement": 25,
         "group": "Voices United",
+        "district": "NED",
         "combined_total_scores": {
             "MUS": 81.2,
             "PER": 80.4,
             "SNG": 81.2,
-            "Total": 80.9
+            "Total": 80.9,
+            "Points": 1941.0
         },
         "rounds": {
             "Finals": {
@@ -1010,7 +1048,8 @@
                     "MUS": 81.2,
                     "PER": 80.4,
                     "SNG": 81.2,
-                    "Total": 80.9
+                    "Total": 80.9,
+                    "Points": 1941.0
                 },
                 "songs": [
                     {
@@ -1038,11 +1077,13 @@
     {
         "placement": 26,
         "group": "Heart of Carolina A Cappella",
+        "district": "NSC",
         "combined_total_scores": {
             "MUS": 79.3,
             "PER": 81.3,
             "SNG": 80.7,
-            "Total": 80.4
+            "Total": 80.4,
+            "Points": 1929.0
         },
         "rounds": {
             "Finals": {
@@ -1050,7 +1091,8 @@
                     "MUS": 79.3,
                     "PER": 81.3,
                     "SNG": 80.7,
-                    "Total": 80.4
+                    "Total": 80.4,
+                    "Points": 1929.0
                 },
                 "songs": [
                     {
@@ -1078,11 +1120,13 @@
     {
         "placement": 27,
         "group": "Southwest Vocal Alliance",
+        "district": "FWD",
         "combined_total_scores": {
             "MUS": 80.9,
             "PER": 79.9,
             "SNG": 80.2,
-            "Total": 80.3
+            "Total": 80.3,
+            "Points": 1927.0
         },
         "rounds": {
             "Finals": {
@@ -1090,7 +1134,8 @@
                     "MUS": 80.9,
                     "PER": 79.9,
                     "SNG": 80.2,
-                    "Total": 80.3
+                    "Total": 80.3,
+                    "Points": 1927.0
                 },
                 "songs": [
                     {
@@ -1118,11 +1163,13 @@
     {
         "placement": 28,
         "group": "Dream Chorus - Clancy",
+        "district": "BHS",
         "combined_total_scores": {
             "MUS": 81.0,
             "PER": 77.5,
             "SNG": 81.3,
-            "Total": 79.9
+            "Total": 79.9,
+            "Points": 1918.0
         },
         "rounds": {
             "Finals": {
@@ -1130,7 +1177,8 @@
                     "MUS": 81.0,
                     "PER": 77.5,
                     "SNG": 81.3,
-                    "Total": 79.9
+                    "Total": 79.9,
+                    "Points": 1918.0
                 },
                 "songs": [
                     {
@@ -1158,11 +1206,13 @@
     {
         "placement": 29,
         "group": "Sound by Southwest",
+        "district": "SWD",
         "combined_total_scores": {
             "MUS": 79.7,
             "PER": 81.2,
             "SNG": 78.0,
-            "Total": 79.6
+            "Total": 79.6,
+            "Points": 1910.0
         },
         "rounds": {
             "Finals": {
@@ -1170,7 +1220,8 @@
                     "MUS": 79.7,
                     "PER": 81.2,
                     "SNG": 78.0,
-                    "Total": 79.6
+                    "Total": 79.6,
+                    "Points": 1910.0
                 },
                 "songs": [
                     {
@@ -1198,11 +1249,13 @@
     {
         "placement": 30,
         "group": "Harbourtown Sound",
+        "district": "ONT",
         "combined_total_scores": {
             "MUS": 79.2,
             "PER": 80.3,
             "SNG": 77.5,
-            "Total": 79.0
+            "Total": 79.0,
+            "Points": 1895.0
         },
         "rounds": {
             "Finals": {
@@ -1210,7 +1263,8 @@
                     "MUS": 79.2,
                     "PER": 80.3,
                     "SNG": 77.5,
-                    "Total": 79.0
+                    "Total": 79.0,
+                    "Points": 1895.0
                 },
                 "songs": [
                     {
@@ -1238,11 +1292,13 @@
     {
         "placement": 31,
         "group": "Pacific Coast Harmony",
+        "district": "FWD",
         "combined_total_scores": {
             "MUS": 79.4,
             "PER": 78.7,
             "SNG": 78.0,
-            "Total": 78.7
+            "Total": 78.7,
+            "Points": 1888.0
         },
         "rounds": {
             "Finals": {
@@ -1250,7 +1306,8 @@
                     "MUS": 79.4,
                     "PER": 78.7,
                     "SNG": 78.0,
-                    "Total": 78.7
+                    "Total": 78.7,
+                    "Points": 1888.0
                 },
                 "songs": [
                     {
@@ -1278,11 +1335,13 @@
     {
         "placement": 32,
         "group": "Harmonic Collective",
+        "district": "SLD",
         "combined_total_scores": {
             "MUS": 77.2,
             "PER": 78.7,
             "SNG": 76.9,
-            "Total": 77.5
+            "Total": 77.5,
+            "Points": 1861.0
         },
         "rounds": {
             "Finals": {
@@ -1290,7 +1349,8 @@
                     "MUS": 77.2,
                     "PER": 78.7,
                     "SNG": 76.9,
-                    "Total": 77.5
+                    "Total": 77.5,
+                    "Points": 1861.0
                 },
                 "songs": [
                     {
@@ -1318,11 +1378,13 @@
     {
         "placement": 33,
         "group": "RSVP",
+        "district": "SHD",
         "combined_total_scores": {
             "MUS": 76.3,
             "PER": 78.3,
             "SNG": 75.9,
-            "Total": 76.8
+            "Total": 76.8,
+            "Points": 1843.0
         },
         "rounds": {
             "Finals": {
@@ -1330,7 +1392,8 @@
                     "MUS": 76.3,
                     "PER": 78.3,
                     "SNG": 75.9,
-                    "Total": 76.8
+                    "Total": 76.8,
+                    "Points": 1843.0
                 },
                 "songs": [
                     {
@@ -1358,11 +1421,13 @@
     {
         "placement": 34,
         "group": "Dream Chorus - Miller",
+        "district": "BHS",
         "combined_total_scores": {
             "MUS": 76.2,
             "PER": 76.0,
             "SNG": 75.2,
-            "Total": 75.8
+            "Total": 75.8,
+            "Points": 1818.0
         },
         "rounds": {
             "Finals": {
@@ -1370,7 +1435,8 @@
                     "MUS": 76.2,
                     "PER": 76.0,
                     "SNG": 75.2,
-                    "Total": 75.8
+                    "Total": 75.8,
+                    "Points": 1818.0
                 },
                 "songs": [
                     {
@@ -1398,11 +1464,13 @@
     {
         "placement": 35,
         "group": "Midwest Vocal Express",
+        "district": "LOL",
         "combined_total_scores": {
             "MUS": 73.8,
             "PER": 78.7,
             "SNG": 74.9,
-            "Total": 75.8
+            "Total": 75.8,
+            "Points": 1818.0
         },
         "rounds": {
             "Finals": {
@@ -1410,7 +1478,8 @@
                     "MUS": 73.8,
                     "PER": 78.7,
                     "SNG": 74.9,
-                    "Total": 75.8
+                    "Total": 75.8,
+                    "Points": 1818.0
                 },
                 "songs": [
                     {

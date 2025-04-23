@@ -118,7 +118,7 @@ convertButton.addEventListener('click', async () => {
 
     dropZone.querySelector('.drop-zone-text').textContent = 'Conversion complete!';
     setTimeout(() => {
-      dropZone.querySelector('.drop-zone-text').textContent = 'Drag \'n\' drop files here, or click to select files';
+      dropZone.querySelector('.drop-zone-text').textContent = 'Drag and drop files here, or click to select files';
       formatSelection.classList.remove('visible');
       fileInput.value = '';
     }, 3000);
