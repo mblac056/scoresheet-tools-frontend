@@ -54,6 +54,10 @@
           <input type="radio" name="formats" value="metadata">
           <span>Metadata</span>
         </label>
+        <label class="format-option">
+          <input type="radio" name="formats" value="tremper">
+          <span>Tremper Table</span>
+        </label>
       </div>
     </div>
 
@@ -87,6 +91,7 @@
         <li><strong>JSON</strong>: Extracts the scoring table from the scoresheet, great for developers and data integration.</li>
         <li><strong>Pivot CSV</strong>: Extracts the scoring table from the scoresheet, designed specifically for pivot table analysis.</li>
         <li><strong>Metadata</strong>: Extracts other key information from the scoresheet, such as the panel, awards, draw, footnote, and more.</li>
+        <li><strong>Tremper Table</strong>: A simple tab-separated format of overall results, specifically designed for Steve Tremper's harmonet score archive ranked summaries.</li>
       </ul>
 
       <p>Check out these sample outputs to see exactly what you get from each conversion, based on <a href="/2025_INTL_CF.pdf" target="_blank">this sample scoresheet</a>.</p>
@@ -95,6 +100,7 @@
         <li><a href="/json.json" target="_blank">JSON</a></li>
         <li><a href="/csv_pivot.csv" target="_blank">Pivot CSV</a></li>
         <li><a href="/metadata.txt" target="_blank">Metadata</a></li>
+        <li><a href="/tremper.txt" target="_blank">Tremper Table</a></li>
       </ul>
 
       <h3 class="highlight">What about other organizations?</h3>
@@ -103,7 +109,7 @@
 
       <h3 class="highlight">How does it work?</h3>
 
-      <p>Under the hood, Scoresheet Tools runs on a Python backend powered by tabula-py to extract table data from your PDF scoresheets. It runs as a lightweight Docker container deployed to AWS Lambda, so it’s fast, scalable, and serverless. It’s all open source—so if you’re curious, want to make suggestions, or feel like contributing, check out the GitHub repo:</p>
+      <p>Under the hood, Scoresheet Tools runs on a Python backend powered by tabula-py to extract table data from your PDF scoresheets. It runs as a lightweight Docker container deployed to AWS Lambda, so it's fast, scalable, and serverless. It's all open source—so if you're curious, want to make suggestions, or feel like contributing, check out the GitHub repo:</p>
 
       <p><a href="https://github.com/mblac056/scoresheet-tools-backend" target="_blank">Scoresheet Tools Backend on GitHub</a></p>
       
