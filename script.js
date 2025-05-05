@@ -101,9 +101,14 @@ convertButton.addEventListener('click', async () => {
     });
 
     if (!response.ok) {
-      const errorText = await response.text();
-      console.error("Server error:", errorText);
-      throw new Error(`Server error: ${response.status} ${response.statusText}`);
+      let errorMessage;
+      try {
+        const errorData = await response.json();
+        errorMessage = errorData.detail || `Server error: ${response.status} ${response.statusText}`;
+      } catch (e) {
+        errorMessage = `Server error: ${response.status} ${response.statusText}`;
+      }
+      throw new Error(errorMessage);
     }
 
     const blob = await response.blob();
@@ -124,7 +129,12 @@ convertButton.addEventListener('click', async () => {
     }, 3000);
   } catch (err) {
     console.error(err);
-    dropZone.querySelector('.drop-zone-text').textContent = `Error: ${err.message}`;
+    const errorMessage = err.message || 'An unexpected error occurred';
+    dropZone.querySelector('.drop-zone-text').textContent = `Error: ${errorMessage}`;
+    dropZone.classList.add('error');
+    setTimeout(() => {
+      dropZone.classList.remove('error');
+    }, 3000);
   } finally {
     // Reset button state
     spinner.classList.remove('visible');

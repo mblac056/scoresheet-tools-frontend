@@ -108,6 +108,15 @@ a {
   background-color: var(--primary-muted-hover);
 }
 
+.drop-zone.error {
+  border-color: #ff4444;
+  background-color: #fff5f5;
+}
+
+.drop-zone.error .drop-zone-text {
+  color: #ff4444;
+}
+
 .cloud-icon {
   width: 64px;
   height: 64px;
