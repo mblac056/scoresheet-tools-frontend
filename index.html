@@ -26,16 +26,19 @@
     <h1>Scoresheet <span class="highlight">Tools</span></h1>
 
     <div class="intro">
-      <p>Select your <a href="https://www.harmonize.ws/harmonetreporter/scores/scormain.htm" target="_blank">Barbershop Harmony Society Official Scoresheets</a> to convert them to <strong>CSV</strong>, <strong>JSON</strong>, or <strong>Pivot CSV</strong> formats.</p>
+      <p>Upload a <a href="https://www.harmonize.ws/harmonetreporter/scores/scormain.htm" target="_blank">Barbershop Harmony Society Official Scoresheet</a> PDF, then convert it locally in your browser.</p>
     </div>
 
-    <div class="drop-zone" id="drop-zone">
-      <svg class="cloud-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M11.4697 15.4697C11.7626 15.1768 12.2374 15.1768 12.5303 15.4697L14.5303 17.4697C14.8232 17.7626 14.8232 18.2374 14.5303 18.5303C14.2374 18.8232 13.7626 18.8232 13.4697 18.5303L12.75 17.8107V22C12.75 22.4142 12.4142 22.75 12 22.75C11.5858 22.75 11.25 22.4142 11.25 22V17.8107L10.5303 18.5303C10.2374 18.8232 9.76256 18.8232 9.46967 18.5303C9.17678 18.2374 9.17678 17.7626 9.46967 17.4697L11.4697 15.4697Z" fill="#1C274C"></path> <path d="M12.4762 3.75C9.7261 3.75 7.5119 5.95083 7.5119 8.64706C7.5119 9.10922 7.5766 9.55551 7.69729 9.97813C8.19449 10.1216 8.65991 10.3389 9.08045 10.6171C9.42592 10.8456 9.52072 11.3109 9.29219 11.6564C9.06366 12.0019 8.59835 12.0967 8.25288 11.8681C7.87207 11.6162 7.43917 11.4355 6.9733 11.3451C6.75147 11.3021 6.52165 11.2794 6.28571 11.2794C4.3246 11.2794 2.75 12.8482 2.75 14.7647C2.75 16.6812 4.3246 18.25 6.28571 18.25C6.69993 18.25 7.03571 18.5858 7.03571 19C7.03571 19.4142 6.69993 19.75 6.28571 19.75C3.51296 19.75 1.25 17.5264 1.25 14.7647C1.25 12.0605 3.41987 9.87207 6.11351 9.78228C6.04673 9.41355 6.0119 9.03413 6.0119 8.64706C6.0119 5.10572 8.91446 2.25 12.4762 2.25C15.6343 2.25 18.2724 4.49369 18.8314 7.47127C21.1313 8.44751 22.75 10.7093 22.75 13.3529C22.75 16.4269 20.5623 18.9843 17.6568 19.6057C17.2518 19.6923 16.8532 19.4341 16.7666 19.0291C16.68 18.624 16.9381 18.2254 17.3432 18.1388C19.5829 17.6598 21.25 15.693 21.25 13.3529C21.25 11.2162 19.8607 9.39087 17.9124 8.72463C17.4038 8.55072 16.8568 8.45588 16.2857 8.45588C15.7031 8.45588 15.1455 8.55458 14.6283 8.73526C14.2372 8.87185 13.8095 8.66557 13.6729 8.27453C13.5363 7.88348 13.7426 7.45575 14.1336 7.31916C14.8079 7.08364 15.5326 6.95588 16.2857 6.95588C16.5812 6.95588 16.8723 6.97555 17.1577 7.01367C16.477 5.11631 14.6422 3.75 12.4762 3.75Z" fill="#1C274C"></path> </g></svg>
-      <div class="drop-zone-text">Drag and drop files here, or click to select files</div>
-      <input type="file" id="file-input" accept="application/pdf" hidden>
-    </div>
+    <label class="upload-panel" id="upload-panel" for="pdf-input">
+      <input type="file" id="pdf-input" class="pdf-input" accept="application/pdf">
+      <svg class="upload-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M12 16V4m0 0 4 4m-4-4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="upload-title" id="upload-title">Upload PDF scoresheet</span>
+      <span class="upload-subtitle" id="upload-subtitle">Original BHS PDF scoresheets only, not scans or images</span>
+    </label>
 
-    <div class="format-selection" id="format-selection">
+    <div class="status-message" id="status-message" role="status" aria-live="polite"></div>
+
+    <div class="format-selection visible" id="format-selection">
       <h3>Select output format</h3>
       <div class="format-grid">
         <label class="format-option">
@@ -84,7 +87,7 @@
 
       <h3 class="highlight">What does this site do?</h3>
 
-      <p>Scoresheet Tools lets you upload your Barbershop Harmony Society Official Scoring Summary PDFs and quickly convert them into other formats. It supports original PDF scoresheets (not scans or images) in the new OSS format (not the old format that didn't, for example, show arrangers). You can convert to:</p>
+      <p>Scoresheet Tools lets you upload original Barbershop Harmony Society Official Scoring Summary PDFs and quickly convert them into other formats. It supports original PDF scoresheets (not scans or images) in the new OSS format (not the old format that didn't, for example, show arrangers). You can convert to:</p>
 
       <ul>
         <li><strong>CSV</strong>: Extracts the scoring table from the scoresheet, great for general spreadsheet use.</li>
@@ -105,16 +108,14 @@
 
       <h3 class="highlight">What about other organizations?</h3>
 
-      <p>Right now, this website only supports Official Scoring Summaries from the Barbershop Harmony Society. Scoresheets from Sweet Adelines International or other international barbershop organizations aren't currently supported—yet! Expanding to include more formats is definitely on the radar, so stay tuned.</p>
+      <p>Right now, this website only supports Official Scoring Summaries from the Barbershop Harmony Society. Scoresheets from SingUnited International or other international barbershop organizations aren't currently supported—yet! Expanding to include more formats is definitely on the radar, so stay tuned.</p>
 
       <h3 class="highlight">How does it work?</h3>
 
-      <p>Under the hood, Scoresheet Tools runs on a Python backend powered by tabula-py to extract table data from your PDF scoresheets. It runs as a lightweight Docker container deployed to AWS Lambda, so it's fast, scalable, and serverless. It's all open source—so if you're curious, want to make suggestions, or feel like contributing, check out the GitHub repo:</p>
+      <p>Under the hood, Scoresheet Tools extracts PDF text with PDF.js, then parses everything in your browser. Nothing is uploaded to a server, and the parser produces downloadable CSV, JSON, pivot CSV, metadata, and Tremper Table files locally. It's all open source, so if you're curious, want to make suggestions, or feel like contributing, check out the GitHub repo:</p>
 
-      <p><a href="https://github.com/mblac056/scoresheet-tools-backend" target="_blank">Scoresheet Tools Backend on GitHub</a></p>
-      
-      <p>Your uploaded scoresheets are processed temporarily, and no data is saved or retained long-term. We take your privacy seriously.</p>
-      
+      <p><a href="https://github.com/mblac056/scoresheet-tools-frontend" target="_blank">Scoresheet Tools Frontend on GitHub</a></p>
+            
       <h3 class="highlight">Is it perfect?</h3>
 
       <p>Not quite! This site is very much a work in progress. It's been designed for simplicity, speed, and ease of use, but there might still be a few rough edges. If you encounter issues or have suggestions, your feedback is more than welcome!</p>
@@ -127,6 +128,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>
