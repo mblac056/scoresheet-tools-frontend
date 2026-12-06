@@ -1,0 +1,24 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      # The fixture and sample outputs must match what the current PDF
+      # extraction, parser and exporters produce.
+      - name: Check generated files are up to date
+        run: |
+          npm run generate:fixtures
+          npm run generate:samples
+          git diff --exit-code

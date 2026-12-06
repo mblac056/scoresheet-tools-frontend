@@ -1,36 +1,19 @@
 const SCORE_KEYS = ["MUS", "PER", "SNG", "Total"];
 
-export function createDownload(format, scoresheet) {
-  const exporters = {
-    csv: {
-      filename: "scoresheet.csv",
-      type: "text/csv",
-      content: exportCsv(scoresheet)
-    },
-    json: {
-      filename: "scoresheet.json",
-      type: "application/json",
-      content: exportJson(scoresheet)
-    },
-    pivot: {
-      filename: "scoresheet_pivot.csv",
-      type: "text/csv",
-      content: exportPivotCsv(scoresheet)
-    },
-    metadata: {
-      filename: "scoresheet_metadata.txt",
-      type: "text/plain",
-      content: exportMetadata(scoresheet)
-    },
-    tremper: {
-      filename: "scoresheet_tremper.txt",
-      type: "text/plain",
-      content: exportTremper(scoresheet)
-    }
-  };
+// Each format is built only when it is requested, so one exporter's failure
+// cannot break the others. Add a format by adding an entry here.
+const EXPORTERS = {
+  csv: { filename: "scoresheet.csv", type: "text/csv", build: exportCsv },
+  json: { filename: "scoresheet.json", type: "application/json", build: exportJson },
+  pivot: { filename: "scoresheet_pivot.csv", type: "text/csv", build: exportPivotCsv },
+  metadata: { filename: "scoresheet_metadata.txt", type: "text/plain", build: exportMetadata },
+  tremper: { filename: "scoresheet_tremper.txt", type: "text/plain", build: exportTremper }
+};
 
-  if (!exporters[format]) throw new Error(`Unsupported output format: ${format}`);
-  return exporters[format];
+export function createDownload(format, scoresheet) {
+  const exporter = EXPORTERS[format];
+  if (!exporter) throw new Error(`Unsupported output format: ${format}`);
+  return { filename: exporter.filename, type: exporter.type, content: exporter.build(scoresheet) };
 }
 
 export function exportJson(scoresheet) {
@@ -38,7 +21,7 @@ export function exportJson(scoresheet) {
 }
 
 export function exportCsv(scoresheet) {
-  const rows = [["Group", "Songs", "MUS", "PER", "SNG", "Total"]];
+  const rows = [["Group", "Songs", ...SCORE_KEYS]];
 
   for (const group of scoresheet.groups) {
     const details = group.group_details;
@@ -46,17 +29,25 @@ export function exportCsv(scoresheet) {
     rows.push([
       `${details.placement}. ${details.group}${details.district ? ` (${details.district})` : ""}`,
       scores.Points ? `Total: ${scores.Points} Points` : "Total:",
-      ...SCORE_KEYS.map((key) => formatNumber(scores[key]))
+      ...scoreCells(scores)
     ]);
 
-    const rounds = Object.values(group.rounds);
-    const songs = rounds.flatMap((round) => round.songs || []);
-    songs.forEach((song, index) => {
-      rows.push([
-        index === 0 ? representingText(details) : index === 1 ? directorText(details) : "",
-        song.title,
-        ...SCORE_KEYS.map((key) => formatNumber(song.scores[key]))
-      ]);
+    // Song and round-total rows. Multi-round groups get a "Finals: N Points"
+    // marker row before each round's songs so the CSV can be read back in.
+    const rounds = Object.entries(group.rounds || {});
+    const subRows = [];
+    for (const [roundName, round] of rounds) {
+      if (rounds.length > 1) {
+        const points = round.scores?.Points;
+        subRows.push([points ? `${roundName}: ${points} Points` : `${roundName}:`, round.scores]);
+      }
+      for (const song of round.songs || []) subRows.push([song.title, song.scores]);
+    }
+
+    // The Group column of the rows under the group line carries its details.
+    const detailCells = detailColumnText(details);
+    subRows.forEach(([label, rowScores], index) => {
+      rows.push([detailCells[index] || "", label, ...scoreCells(rowScores)]);
     });
   }
 
@@ -68,13 +59,13 @@ export function exportPivotCsv(scoresheet) {
 
   for (const group of scoresheet.groups) {
     const groupName = group.group_details.group;
-    for (const [roundName, round] of Object.entries(group.rounds)) {
+    for (const [roundName, round] of Object.entries(group.rounds || {})) {
       for (const key of SCORE_KEYS) {
-        rows.push([groupName, roundName, "Round Total", key, formatNumber(round.scores[key])]);
+        rows.push([groupName, roundName, "Round Total", key, formatNumber(round.scores?.[key])]);
       }
       for (const song of round.songs || []) {
         for (const key of SCORE_KEYS) {
-          rows.push([groupName, roundName, song.title, key, formatNumber(song.scores[key])]);
+          rows.push([groupName, roundName, song.title, key, formatNumber(song.scores?.[key])]);
         }
       }
     }
@@ -140,7 +131,7 @@ export function exportTremper(scoresheet) {
       details.group,
       details.representing || "",
       details.district || "",
-      formatNumber(group.combined_total_scores.Total),
+      formatScoreOneDecimal(group.combined_total_scores.Total),
       details.on_stage || "",
       group.combined_total_scores.Points || ""
     ]);
@@ -149,13 +140,29 @@ export function exportTremper(scoresheet) {
   return rows.map((row) => row.join("\t")).join("\n") + "\n";
 }
 
-function representingText(details) {
-  return details.representing ? `${details.representing} (1)` : "";
+function detailColumnText(details) {
+  // Choruses: "Representing (awards)" then "Dir(s): ...; OnStage: N".
+  // Quartets: "District (awards)" then members.
+  const awards = details.award_eligibility?.length ? ` (${details.award_eligibility.join(", ")})` : "";
+
+  if (details.representing || details.directors || details.on_stage) {
+    const directors = details.directors || details.on_stage
+      ? `Dir(s): ${details.directors || ""};  OnStage: ${details.on_stage || ""}`
+      : "";
+    return [details.representing ? `${details.representing}${awards}` : "", directors];
+  }
+
+  if (details.members) {
+    // The district line is only needed to carry award numbers; the district
+    // code itself is already on the group line.
+    return awards ? [`${details.district || ""}${awards}`.trim(), details.members] : [details.members];
+  }
+
+  return [];
 }
 
-function directorText(details) {
-  if (!details.directors && !details.on_stage) return "";
-  return `Dir(s): ${details.directors || ""};  OnStage: ${details.on_stage || ""}`;
+function scoreCells(scores) {
+  return SCORE_KEYS.map((key) => formatNumber(scores?.[key]));
 }
 
 function csvLine(values) {
@@ -167,7 +174,13 @@ function csvValue(value) {
   return /[",\n]/.test(stringValue) ? `"${stringValue.replace(/"/g, '""')}"` : stringValue;
 }
 
+function formatScoreOneDecimal(value) {
+  // The Tremper archive lists scores the way the sheets print them: "88.0".
+  if (value === undefined || value === null || value === "") return "";
+  return Number(value).toFixed(1);
+}
+
 function formatNumber(value) {
   if (value === undefined || value === null || value === "") return "";
-  return Number.isInteger(Number(value)) ? String(Number(value)) : String(Number(value));
+  return String(Number(value));
 }

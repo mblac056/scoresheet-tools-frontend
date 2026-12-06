@@ -1,8 +1,10 @@
-import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs";
 import { parseScoresheetText } from "./parser.mjs";
 import { createDownload } from "./exporters.mjs";
+import { pdfDocumentToText } from "./pdf-text.mjs";
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.mjs";
+// Keep in step with the pdfjs-dist version in package.json.
+const PDFJS_BASE_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build";
+let pdfjsLibPromise = null;
 
 const formatSelection = document.getElementById("format-selection");
 const convertButton = document.getElementById("convert-button");
@@ -13,7 +15,9 @@ const uploadSubtitle = document.getElementById("upload-subtitle");
 const statusMessage = document.getElementById("status-message");
 const spinner = convertButton.querySelector(".spinner");
 const arrow = convertButton.querySelector(".arrow");
+const convertLabel = convertButton.querySelector(".label");
 let extractedScoresheetText = "";
+let parsedScoresheet = null;
 
 pdfInput.addEventListener("change", async (event) => {
   const file = event.target.files[0];
@@ -44,7 +48,8 @@ uploadPanel.addEventListener("drop", async (event) => {
 async function handlePdfFile(file) {
   if (!file) return;
 
-  if (file.type !== "application/pdf") {
+  // Some systems report an empty MIME type for dropped files, so also accept the extension.
+  if (file.type !== "application/pdf" && !/\.pdf$/i.test(file.name)) {
     setStatus("Please choose a PDF scoresheet.", "error");
     return;
   }
@@ -55,6 +60,7 @@ async function handlePdfFile(file) {
   try {
     const text = await extractPdfText(file);
     extractedScoresheetText = text;
+    parsedScoresheet = null;
     uploadPanel.classList.add("has-file");
     uploadTitle.textContent = file.name;
     uploadSubtitle.textContent = "PDF text extracted locally. Choose a format and convert.";
@@ -63,6 +69,7 @@ async function handlePdfFile(file) {
   } catch (error) {
     console.error(error);
     extractedScoresheetText = "";
+    parsedScoresheet = null;
     uploadPanel.classList.remove("has-file");
     uploadTitle.textContent = "Upload PDF scoresheet";
     uploadSubtitle.textContent = "Original BHS PDF scoresheets only, not scans or images";
@@ -83,16 +90,18 @@ convertButton.addEventListener('click', async () => {
 
   const formatInput = document.querySelector('input[name="formats"]:checked');
   if (!formatInput) {
-    alert('Please select an output format');
+    setStatus("Please select an output format.", "error");
     return;
   }
 
   const format = formatInput.value;
-  
+
   setBusy(true, "Converting...");
-  
+
   try {
-    const scoresheet = parseScoresheetText(rawText);
+    // Parse once per upload; switching formats only re-runs the exporter.
+    parsedScoresheet ||= parseScoresheetText(rawText);
+    const scoresheet = parsedScoresheet;
     const download = createDownload(format, scoresheet);
 
     downloadFile(download);
@@ -108,42 +117,42 @@ convertButton.addEventListener('click', async () => {
   }
 });
 
+function loadPdfjs() {
+  // Loaded on first upload so the rest of the page works even if the CDN is
+  // slow or blocked. A failed load is retried on the next upload.
+  pdfjsLibPromise ||= import(`${PDFJS_BASE_URL}/pdf.mjs`)
+    .then((pdfjsLib) => {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = `${PDFJS_BASE_URL}/pdf.worker.mjs`;
+      return pdfjsLib;
+    })
+    .catch((error) => {
+      pdfjsLibPromise = null;
+      throw new Error(`Could not load the PDF reader. Check your connection and try again. (${error.message})`);
+    });
+  return pdfjsLibPromise;
+}
+
 async function extractPdfText(file) {
-  const buffer = await file.arrayBuffer();
-  const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
-  const pages = [];
+  const [pdfjsLib, buffer] = await Promise.all([loadPdfjs(), file.arrayBuffer()]);
+  const loadingTask = pdfjsLib.getDocument({ data: buffer });
 
-  for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
-    const page = await pdf.getPage(pageNumber);
-    const textContent = await page.getTextContent();
-    const lines = [];
-    let currentLine = "";
-
-    for (const item of textContent.items) {
-      const text = item.str.trim();
-      if (text) currentLine = currentLine ? `${currentLine} ${text}` : text;
-
-      if (item.hasEOL) {
-        if (currentLine) lines.push(currentLine);
-        currentLine = "";
-      }
-    }
-
-    if (currentLine) lines.push(currentLine);
-
-    pages.push(lines.join("\n"));
+  try {
+    return await pdfDocumentToText(await loadingTask.promise);
+  } finally {
+    // Release the document and its worker-side data.
+    await loadingTask.destroy();
   }
-
-  return pages.join("\n");
 }
 
 function downloadFile(download) {
   const blob = new Blob([download.content], { type: download.type });
+  const url = window.URL.createObjectURL(blob);
   const link = document.createElement("a");
-  link.href = window.URL.createObjectURL(blob);
+  link.href = url;
   link.download = download.filename;
   link.click();
-  window.URL.revokeObjectURL(link.href);
+  // Revoking in the same tick can cancel the download in some browsers.
+  setTimeout(() => window.URL.revokeObjectURL(url), 1000);
 }
 
 function setStatus(message, type) {
@@ -155,25 +164,23 @@ function setBusy(isBusy, label = "Convert") {
   spinner.classList.toggle("visible", isBusy);
   arrow.style.display = isBusy ? "none" : "inline";
   convertButton.disabled = isBusy;
-  convertButton.textContent = isBusy ? label : "Convert";
-  convertButton.appendChild(arrow);
-  convertButton.appendChild(spinner);
+  convertLabel.textContent = isBusy ? label : "Convert";
 }
 
 // About panel functionality
-document.getElementById('about-button').addEventListener('click', function() {
-  document.getElementById('side-panel').classList.add('open');
+const sidePanel = document.getElementById('side-panel');
+const aboutButton = document.getElementById('about-button');
+
+aboutButton.addEventListener('click', function() {
+  sidePanel.classList.add('open');
 });
 
 document.getElementById('close-button').addEventListener('click', function() {
-  document.getElementById('side-panel').classList.remove('open');
+  sidePanel.classList.remove('open');
 });
 
 // Close panel when clicking outside
 document.addEventListener('click', function(event) {
-  const sidePanel = document.getElementById('side-panel');
-  const aboutButton = document.getElementById('about-button');
-  
   // Check if click is outside both the panel and the about button
   if (!sidePanel.contains(event.target) && event.target !== aboutButton) {
     sidePanel.classList.remove('open');
