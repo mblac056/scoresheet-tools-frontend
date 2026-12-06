@@ -13,7 +13,7 @@ Parkside Melody	Hershey, PA	MAD	85.3	28	2046
 PDX Voices	Portland, OR	EVG	84.9	34	2037
 The Recruits	St. Charles, MO	CSD	84.6	32	2031
 Prism	Town North Plano, TX	SWD	84.4	62	2025
-Southern Gateway Chorus	Western Hills	JAD	84.1	57	2018
+Southern Gateway Chorus	Western Hills (Cincinnati), OH	JAD	84.1	57	2018
 Great River Voices	Northern Kentucky, KY	CAR	83.9	39	2014
 Toronto Northern Lights	Toronto, ON	ONT	83.8	36	2010
 Mixed Nuts	Holland Harmony	Holland Harmony	83.4	40	2001

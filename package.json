@@ -1,0 +1,13 @@
+{
+  "name": "scoresheet-tools-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "generate:fixtures": "node scripts/generate-fixtures.mjs",
+    "generate:samples": "node scripts/generate-samples.mjs"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "4.10.38"
+  }
+}

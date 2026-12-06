@@ -1,6 +1,37 @@
 const SCORE_KEYS = ["MUS", "PER", "SNG", "Total"];
 const ROUND_NAMES = ["Finals", "Semi-Finals", "Quarter-Finals"];
 
+// "(FWD)" or "(EVG/NED)": a district code on its own line after a split group line.
+const DISTRICT_CODE_LINE = /^\(([A-Z]{2,}(?:\/[A-Z]{2,})?)\)$/;
+// The trailing parenthetical of a group line is its district: either a code
+// like "(FWD)" or an affiliate name like "(Holland Harmony)". Parentheticals
+// with commas or digits are locations that belong to the name, e.g.
+// "The Lockers (Tokyo, Osaka and Nagoya, Japan)".
+const DISTRICT_SUFFIX = /\s+\(([^(),\d]+)\)$/;
+// "(1)" or "(1, 3)": the award numbers a group is eligible for.
+const AWARD_NUMBERS_SUFFIX = /\s+\(([\d,\s]+)\)$/;
+const TABLE_HEADER = /Group\s+Songs\s+MUS\s+PER\s+SNG\s+Total/i;
+const GROUP_START = /^\d+\.\s+/;
+const TOTAL_LINE = /^Total:\s*\d+/i;
+const EMBEDDED_SCORE_MARKER = new RegExp(
+  String.raw`\b(${["Total", ...ROUND_NAMES].join("|")}):\s*(\d+)\s+Points\s+(.+)$`,
+  "i"
+);
+
+// A section heading on its own line, e.g. "Awards" or "Draw:", but not a song
+// title that merely starts with the word ("Draw Me Nearer", "Drawn To You").
+const heading = (name) => String.raw`${name}:?(?![ \t]*[A-Za-z])`;
+const SECTION_HEADINGS = ["Official Panel", "Awards", "Footnotes", "Draw", "Evaluation Only"].map(heading);
+// Anything that can start the next metadata section. Used to end free-text
+// sections, because PDF.js output contains no blank lines to stop at.
+const NEXT_SECTION = String.raw`(?:${SECTION_HEADINGS.join("|")}|MT:|Published by|The following groups|Groups (?:are|not)|Group\s+Songs\s+MUS)`;
+const UNTIL_NEXT_SECTION = String.raw`(?=\n\n|\n${NEXT_SECTION}|$)`;
+// Lines after the score table that end it.
+const TABLE_END = new RegExp(
+  String.raw`\n(?:Groups (?:are|not)|The following groups|MT:|${heading("Awards")}|${heading("Draw")}|${heading("Footnotes")})`,
+  "i"
+);
+
 export function parseScoresheetText(rawText) {
   const warnings = [];
   const text = normalizeText(rawText);
@@ -14,7 +45,7 @@ export function parseScoresheetText(rawText) {
     // enough to keep downstream exporters working.
     return {
       metadata: emptyMetadata(),
-      groups: normalizeGroups(JSON.parse(text)),
+      groups: normalizeGroups(parseJson(text)),
       warnings: ["Parsed pasted JSON. Metadata output will only include fields present in the text."]
     };
   }
@@ -38,16 +69,25 @@ export function normalizeText(rawText) {
   // Normalize the common PDF/copy-paste oddities before any regex parsing.
   // This keeps later functions focused on structure instead of character cleanup.
   return String(rawText || "")
+    .replace(/^﻿/, "")
     .replace(/\r\n?/g, "\n")
-    .replace(/\u00a0/g, " ")
-    .replace(/\u2018|\u2019|\u00e2\u0080\u0098|\u00e2\u0080\u0099/g, "'")
-    .replace(/\u201c|\u201d|\u00e2\u0080\u009c|\u00e2\u0080\u009d/g, '"')
-    .replace(/\u2013|\u2014|\u00e2\u0080\u0093|\u00e2\u0080\u0094/g, "-")
+    .replace(/ /g, " ")
+    .replace(/‘|’|â\u0080\u0098|â\u0080\u0099/g, "'")
+    .replace(/“|”|â\u0080\u009c|â\u0080\u009d/g, '"')
+    .replace(/–|—|â\u0080\u0093|â\u0080\u0094/g, "-")
     .replace(/\t+/g, "\t")
     .split("\n")
     .map((line) => line.replace(/[ \t]+$/g, ""))
     .join("\n")
     .trim();
+}
+
+function parseJson(text) {
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new Error(`The input looks like JSON but could not be parsed: ${error.message}`);
+  }
 }
 
 function emptyMetadata() {
@@ -74,21 +114,25 @@ function parseMetadata(text) {
   const summaryMatch = text.match(/Official Scoring Summary\s*([^\n]*)/i);
   if (summaryMatch) metadata.roundName = cleanValue(summaryMatch[1]);
 
-  const locationDateMatch = text.match(/([^\n;]+);\s*([^\n]+)/);
+  // "Location; Date" sits in the page header, above the score table. Looking
+  // only there avoids matching "Dir(s): ...; OnStage: ..." lines further down.
+  const headerEnd = text.search(TABLE_HEADER);
+  const headerText = headerEnd === -1 ? text : text.slice(0, headerEnd);
+  const locationDateMatch = headerText.match(/^([^\n;]+);\s*([^\n]+)$/m);
   if (locationDateMatch) {
     metadata.location = cleanValue(locationDateMatch[1]);
     metadata.date = cleanValue(locationDateMatch[2]);
   }
 
-  const panelText = sectionBetween(text, /Official Panel/i, /Awards|Footnotes|Draw|Evaluation Only|Published by/i);
+  const panelText = sectionBetween(text, sectionStart("Official Panel"), sectionStart("Awards", "Footnotes", "Draw", "Evaluation Only", "Published by"));
   if (panelText) {
     for (const role of Object.keys(metadata.panel)) {
-      const match = panelText.match(new RegExp(`${role}:\\s*([^\\n]+)`, "i"));
+      const match = panelText.match(new RegExp(`^${role}:\\s*([^\\n]+)`, "im"));
       if (match) metadata.panel[role] = cleanValue(match[1]);
     }
   }
 
-  const awardsText = sectionBetween(text, /Awards/i, /Footnotes|Draw|Evaluation Only|Published by/i);
+  const awardsText = sectionBetween(text, sectionStart("Awards"), sectionStart("Footnotes", "Draw", "Evaluation Only", "Published by"));
   if (awardsText) {
     metadata.awards = awardsText
       .split(/\n(?=\d+\s+.*:)/)
@@ -100,25 +144,23 @@ function parseMetadata(text) {
       });
   }
 
-  const footnotesText = sectionBetween(text, /Footnotes/i, /Draw|Evaluation Only|Published by/i);
+  const footnotesText = sectionBetween(text, sectionStart("Footnotes"), sectionStart("Draw", "Evaluation Only", "Published by"));
   if (footnotesText) {
     metadata.footnotes = footnotesText.split("\n").map(cleanValue).filter(Boolean);
   }
 
-  const drawText = sectionBetween(text, /Draw/i, /Evaluation Only|MT:|Published by/i);
+  const drawText = sectionBetween(text, sectionStart("Draw"), sectionStart("Evaluation Only", "MT:", "Published by"));
   if (drawText) {
     metadata.draw = [...drawText.matchAll(/(\d+):\s*(.*?)(?=\n\d+:|$)/gs)]
       .map((match) => ({ number: cleanValue(match[1]), group: cleanValue(match[2]) }))
       .filter((entry) => entry.group);
   }
 
-  const micTesterMatch = text.match(/MT:\s*(.*?)(?=\n\n|Published by|$)/is);
-  if (micTesterMatch) metadata.micTester = cleanValue(micTesterMatch[1]);
+  const micTester = matchFreeText(text, String.raw`MT:`);
+  if (micTester) metadata.micTester = cleanValue(micTester);
 
-  const evaluationMatch = text.match(/The following groups performed for evaluation score only:\s*(.*?)(?=\n\n|Published by|Awards|Draw|Footnotes|$)/is);
-  if (evaluationMatch) {
-    metadata.evaluationOnly = evaluationMatch[1].split(",").map(cleanValue).filter(Boolean);
-  }
+  const evaluationOnly = matchFreeText(text, String.raw`The following groups performed for evaluation score only:`);
+  if (evaluationOnly) metadata.evaluationOnly = splitList(evaluationOnly);
 
   const publishedMatch = text.match(/Published by (.*?) at (.*?)(?=\n|$)/i);
   if (publishedMatch) {
@@ -126,10 +168,16 @@ function parseMetadata(text) {
     metadata.published.date = cleanValue(publishedMatch[2]);
   }
 
-  const dqMatch = text.match(/disqualified for violation of the BHS Contest Rules:\s*(.*?)(?=\n\n|$)/is);
-  if (dqMatch) metadata.disqualifications = dqMatch[1].split(",").map(cleanValue).filter(Boolean);
+  const disqualified = matchFreeText(text, String.raw`[^\n]*disqualified for violation of the BHS Contest Rules:`);
+  if (disqualified) metadata.disqualifications = splitList(disqualified);
 
   return metadata;
+}
+
+function sectionStart(...names) {
+  // Matches the first of the named headings at the start of a line.
+  const alternatives = names.map((name) => (/[:\s]/.test(name) ? name : heading(name)));
+  return new RegExp(`^(?:${alternatives.join("|")})`, "im");
 }
 
 function sectionBetween(text, startRegex, endRegex) {
@@ -138,6 +186,16 @@ function sectionBetween(text, startRegex, endRegex) {
   const afterStart = text.slice(start).replace(startRegex, "");
   const end = afterStart.search(endRegex);
   return (end === -1 ? afterStart : afterStart.slice(0, end)).trim();
+}
+
+function matchFreeText(text, labelSource) {
+  // Captures the text after a line-leading label, up to the next section.
+  const match = text.match(new RegExp(String.raw`(?:^|\n)${labelSource}\s*(.*?)${UNTIL_NEXT_SECTION}`, "is"));
+  return match ? match[1] : "";
+}
+
+function splitList(value) {
+  return value.split(",").map(cleanValue).filter(Boolean);
 }
 
 function looksLikeJson(text) {
@@ -189,48 +247,88 @@ function parseCsv(text) {
     .map((record) => Object.fromEntries(headers.map((header, index) => [header, cleanValue(record[index] || "")])));
 }
 
-function parseLooseTable(text, warnings) {
-  // Fallback for older experiments where a row might contain text plus four
-  // trailing scores. Most modern PDF pastes should use parsePastedScoresheet().
-  const rows = [];
+// ---------------------------------------------------------------------------
+// Shared group building, used by both the PDF-text and CSV readers.
+// ---------------------------------------------------------------------------
 
-  for (const line of text.split("\n").map(cleanValue).filter(Boolean)) {
-    if (isNonTableLine(line)) continue;
+function createGroup(groupLine) {
+  // Group lines look like "1. Group Name (DIST)"; see DISTRICT_SUFFIX.
+  const match = groupLine.match(/^(\d+)\.\s*(.+)$/);
+  const placement = match ? Number(match[1]) : null;
+  const rawName = match ? cleanValue(match[2]) : cleanValue(groupLine);
+  const districtMatch = rawName.match(DISTRICT_SUFFIX);
 
-    const row = line.includes("\t") ? parseTabbedLine(line) : parseSpacedLine(line);
-    if (row) {
-      rows.push(row);
-    } else if (hasScoreTail(line)) {
-      warnings.push(`Skipped score-looking row that did not match the expected layout: ${line}`);
-    }
+  return {
+    group_details: {
+      placement,
+      group: districtMatch ? rawName.slice(0, districtMatch.index).trim() : rawName,
+      district: districtMatch ? cleanValue(districtMatch[1]) : ""
+    },
+    combined_total_scores: emptyScores(),
+    rounds: {}
+  };
+}
+
+function applyGroupDetails(detailLines, group) {
+  // Chorus details: "Representing (1) Dir(s): Name; OnStage: 40".
+  // Quartet details: "District Name (1) Member, Member, Member, Member".
+  const details = cleanValue(detailLines.join(" "));
+  if (!details) return;
+  const groupDetails = group.group_details;
+
+  const directorsIndex = details.search(/Dir\(s\):/i);
+  if (directorsIndex !== -1) {
+    const { text: representing, awards } = splitAwardNumbers(details.slice(0, directorsIndex));
+    const directors = details.match(/Dir\(s\):\s*(.*?)(?:;\s*OnStage:|$)/i);
+    const onStage = details.match(/OnStage:\s*(\d+)/i);
+
+    if (representing) groupDetails.representing = representing;
+    if (awards.length) groupDetails.award_eligibility = awards;
+    if (directors) groupDetails.directors = cleanValue(directors[1]);
+    if (onStage) groupDetails.on_stage = Number(onStage[1]);
+    return;
   }
 
-  return rows;
+  const quartetMatch = details.match(/^(.*?)\s+\(([\d,\s]+)\)\s*(.*)$/);
+  const districtName = quartetMatch ? cleanValue(quartetMatch[1]) : "";
+  const members = cleanValue((quartetMatch ? quartetMatch[3] : details).replace(/\bnan\b/g, ""));
+
+  if (!groupDetails.district && districtName) groupDetails.district = districtName;
+  if (quartetMatch) groupDetails.award_eligibility = parseAwardNumbers(quartetMatch[2]);
+  if (members) groupDetails.members = members;
 }
+
+function splitAwardNumbers(value) {
+  const text = cleanValue(value);
+  const match = text.match(AWARD_NUMBERS_SUFFIX);
+  if (!match) return { text, awards: [] };
+  return { text: text.slice(0, match.index).trim(), awards: parseAwardNumbers(match[1]) };
+}
+
+function parseAwardNumbers(value) {
+  return value.split(",").map((number) => Number(number.trim())).filter(Number.isFinite);
+}
+
+// ---------------------------------------------------------------------------
+// PDF-text reader: group blocks with scores listed column by column.
+// ---------------------------------------------------------------------------
 
 function parsePastedScoresheet(text, warnings) {
   // Copied PDF text usually looks like:
   // group/details/song titles first, then all score numbers as one column block.
   // We split that into performer blocks, parse each block, then transpose scores.
-  const tableText = extractScoreTableText(text);
-  const blocks = splitGroupBlocks(tableText);
-
-  if (blocks.length === 0) {
-    return rowsToGroups(parseLooseTable(text, warnings), warnings);
-  }
-
+  const blocks = splitGroupBlocks(extractScoreTableText(text));
   return blocks.map((block) => parseGroupBlock(block, warnings)).filter(Boolean);
 }
 
 function extractScoreTableText(text) {
   // Keep only the scoring table. Do not stop at "Published by" because multi-page
   // PDFs can include that footer in the middle before continuing with more groups.
-  const tableHeader = /Group\s+Songs\s+MUS\s+PER\s+SNG\s+Total/i;
-  const headerMatch = text.match(tableHeader);
+  const headerMatch = text.match(TABLE_HEADER);
   const afterHeader = headerMatch
     ? text.slice((headerMatch.index || 0) + headerMatch[0].length)
     : text;
-  return afterHeader.split(/\n(?:Groups (?:are|not)|The following groups performed|Awards|Draw|Footnotes)\b/i)[0].trim();
+  return afterHeader.split(TABLE_END)[0].trim();
 }
 
 function splitGroupBlocks(tableText) {
@@ -246,7 +344,7 @@ function splitGroupBlocks(tableText) {
   let current = [];
 
   for (const line of lines.flatMap(splitEmbeddedScoreMarkers)) {
-    if (/^\d+\.\s+/.test(line)) {
+    if (GROUP_START.test(line)) {
       if (current.length) blocks.push(current);
       current = [line];
     } else if (current.length) {
@@ -259,6 +357,7 @@ function splitGroupBlocks(tableText) {
 }
 
 function combineSplitGroupStartLines(lines) {
+  // PDF extraction can split "1. Group Name (DIST)" over two or three lines.
   const combined = [];
 
   for (let index = 0; index < lines.length; index += 1) {
@@ -268,13 +367,13 @@ function combineSplitGroupStartLines(lines) {
       let groupLine = `${line} ${lines[index + 1]}`;
       index += 1;
 
-      if (/^\([A-Z]{2,}(?:\/[A-Z]{2,})?\)$/.test(lines[index + 1] || "")) {
+      if (DISTRICT_CODE_LINE.test(lines[index + 1] || "")) {
         groupLine = `${groupLine} ${lines[index + 1]}`;
         index += 1;
       }
 
       combined.push(groupLine);
-    } else if (/^\d+\.\s+/.test(line) && /^\([A-Z]{2,}(?:\/[A-Z]{2,})?\)$/.test(lines[index + 1] || "")) {
+    } else if (GROUP_START.test(line) && DISTRICT_CODE_LINE.test(lines[index + 1] || "")) {
       combined.push(`${line} ${lines[index + 1]}`);
       index += 1;
     } else {
@@ -288,10 +387,7 @@ function combineSplitGroupStartLines(lines) {
 function splitEmbeddedScoreMarkers(line) {
   // PDF extraction sometimes glues "Total: 123 Points" or "Finals: 123 Points"
   // to the first song title. Split those back into separate structural lines.
-  const markers = ["Total", ...ROUND_NAMES];
-  const markerRegex = new RegExp(`\\b(${markers.join("|")}):\\s*(\\d+)\\s+Points\\s+(.+)$`, "i");
-  const match = line.match(markerRegex);
-
+  const match = line.match(EMBEDDED_SCORE_MARKER);
   if (!match) return [line];
 
   const before = line.slice(0, match.index).trim();
@@ -305,17 +401,17 @@ function parseGroupBlock(block, warnings) {
   // Convert one performer block into the canonical group object used by exporters.
   // The hard part is assigning the flat score list back to total/song rows.
   const normalizedBlock = normalizeGroupNameContinuation(block);
-  const groupLine = normalizedBlock[0];
-  const group = createGroupFromPastedLine(groupLine);
-  const totalIndex = normalizedBlock.findIndex((line) => /^Total:\s*\d+/i.test(line));
+  const group = createGroup(normalizedBlock[0]);
+  const totalIndex = normalizedBlock.findIndex((line) => TOTAL_LINE.test(line));
 
   if (totalIndex === -1) {
     warnings.push(`Skipped ${group.group_details.group}: no total-points line found.`);
     return null;
   }
 
-  processPastedDetails(normalizedBlock.slice(1, totalIndex), group);
-  group.combined_total_scores.Points = numberFromLine(normalizedBlock[totalIndex]);
+  applyGroupDetails(normalizedBlock.slice(1, totalIndex), group);
+  const totalPoints = numberFromLine(normalizedBlock[totalIndex]);
+  group.combined_total_scores.Points = totalPoints;
 
   const content = normalizedBlock.slice(totalIndex + 1);
   const firstScoreIndex = content.findIndex(isScoreLine);
@@ -327,9 +423,12 @@ function parseGroupBlock(block, warnings) {
 
   const descriptorLines = content.slice(0, firstScoreIndex);
   const scores = content.slice(firstScoreIndex).filter(isScoreLine).map(Number);
-  const roundDescriptors = parseRoundDescriptors(descriptorLines, group.combined_total_scores.Points);
-  const rowDescriptors = flattenRoundDescriptors(roundDescriptors);
-  const expectedScores = rowDescriptors.length * SCORE_KEYS.length;
+  const roundDescriptors = parseRoundDescriptors(descriptorLines, totalPoints);
+  const rowCount = 1 + roundDescriptors.reduce(
+    (count, round) => count + (round.includeRoundTotal ? 1 : 0) + round.songs.length,
+    0
+  );
+  const expectedScores = rowCount * SCORE_KEYS.length;
 
   if (scores.length < expectedScores) {
     warnings.push(`Parsed ${group.group_details.group}, but expected ${expectedScores} scores and found ${scores.length}.`);
@@ -337,9 +436,10 @@ function parseGroupBlock(block, warnings) {
     warnings.push(`Parsed ${group.group_details.group}, ignoring ${scores.length - expectedScores} extra score values.`);
   }
 
-  const rows = transposeScoreColumns(scores.slice(0, expectedScores), rowDescriptors.length);
-  group.combined_total_scores = { ...rows[0], Points: group.combined_total_scores.Points };
-  group.rounds = {};
+  // Row order matches the score columns: combined total first, then for each
+  // round an optional round-total row followed by its song rows.
+  const rows = transposeScoreColumns(scores.slice(0, expectedScores), rowCount);
+  group.combined_total_scores = { ...rows[0], Points: totalPoints };
 
   let rowIndex = 1;
   for (const round of roundDescriptors) {
@@ -347,15 +447,11 @@ function parseGroupBlock(block, warnings) {
       ? { ...rows[rowIndex], Points: round.points || undefined }
       : { ...group.combined_total_scores };
     if (round.includeRoundTotal) rowIndex += 1;
-    group.rounds[round.name] = { scores: roundScores, songs: [] };
 
-    for (const songTitle of round.songs) {
-      group.rounds[round.name].songs.push({
-        title: songTitle,
-        scores: rows[rowIndex] || emptyScores()
-      });
-      rowIndex += 1;
-    }
+    group.rounds[round.name] = {
+      scores: roundScores,
+      songs: round.songs.map((title) => ({ title, scores: rows[rowIndex++] || emptyScores() }))
+    };
   }
 
   return group;
@@ -368,57 +464,15 @@ function normalizeGroupNameContinuation(block) {
   const openParens = (block[0].match(/\(/g) || []).length;
   const closeParens = (block[0].match(/\)/g) || []).length;
 
-  if (openParens <= closeParens || /^\d+\.\s+/.test(block[1])) return block;
+  if (openParens <= closeParens || GROUP_START.test(block[1])) return block;
 
   return [`${block[0]} ${block[1]}`, ...block.slice(2)];
-}
-
-function createGroupFromPastedLine(line) {
-  // Pasted group lines look like "1. Group Name (DIST)" for many BHS sheets.
-  // If the parenthetical is not a district code, keep it as part of the name.
-  const match = line.match(/^(\d+)\.\s*(.+)$/);
-  const placement = match ? Number(match[1]) : null;
-  const rawName = match ? cleanValue(match[2]) : line;
-  const districtMatch = rawName.match(/\s+\(([A-Z]{2,}|[A-Z]{2,}\/[A-Z]{2,})\)$/);
-  const district = districtMatch ? districtMatch[1] : "";
-  const groupName = districtMatch ? rawName.slice(0, districtMatch.index).trim() : rawName;
-
-  return {
-    group_details: { placement, group: groupName, district },
-    combined_total_scores: emptyScores(),
-    rounds: {}
-  };
-}
-
-function processPastedDetails(detailsList, group) {
-  // Chorus blocks contain representing + Dir(s)/OnStage. Quartet blocks contain
-  // district/award info followed by member names.
-  const details = cleanValue(detailsList.join(" "));
-  if (!details) return;
-
-  if (/Dir\(s\):/i.test(details)) {
-    const dirIndex = details.search(/Dir\(s\):/i);
-    const representing = cleanValue(details.slice(0, dirIndex));
-    const directors = details.match(/Dir\(s\):\s*(.*?)(?:;\s*OnStage:|$)/i);
-    const onStage = details.match(/OnStage:\s*(\d+)/i);
-
-    if (representing) group.group_details.representing = stripAwardNumbers(representing);
-    if (directors) group.group_details.directors = cleanValue(directors[1]);
-    if (onStage) group.group_details.on_stage = Number(onStage[1]);
-  } else {
-    const districtLine = detailsList[0] || "";
-    const district = districtLine.match(/^(.+?)\s+\(/);
-    const members = detailsList.slice(1).join(" ");
-
-    if (!group.group_details.district && district) group.group_details.district = cleanValue(district[1]);
-    if (members) group.group_details.members = cleanValue(members);
-  }
 }
 
 function parseRoundDescriptors(lines, totalPoints) {
   // Single-round sheets list only songs. Multi-round sheets include explicit
   // round total markers, and each round marker owns the following song titles.
-  const hasRoundMarkers = lines.some((line) => ROUND_NAMES.some((round) => line.startsWith(`${round}:`)));
+  const hasRoundMarkers = lines.some((line) => roundNameOf(line));
 
   if (!hasRoundMarkers) {
     return [{ name: "Finals", points: totalPoints, includeRoundTotal: false, songs: lines.filter(isSongLine) }];
@@ -428,7 +482,7 @@ function parseRoundDescriptors(lines, totalPoints) {
   let currentRound = null;
 
   for (const line of lines) {
-    const roundName = ROUND_NAMES.find((name) => line.startsWith(`${name}:`));
+    const roundName = roundNameOf(line);
     if (roundName) {
       currentRound = { name: roundName, points: numberFromLine(line), includeRoundTotal: true, songs: [] };
       rounds.push(currentRound);
@@ -438,18 +492,6 @@ function parseRoundDescriptors(lines, totalPoints) {
   }
 
   return rounds;
-}
-
-function flattenRoundDescriptors(rounds) {
-  // Build the row order that the score columns correspond to. The first row is
-  // always the combined total, then optional round totals and song rows.
-  return [
-    { type: "combined" },
-    ...rounds.flatMap((round) => [
-      ...(round.includeRoundTotal ? [{ type: "round", round: round.name }] : []),
-      ...round.songs.map((song) => ({ type: "song", song }))
-    ])
-  ];
 }
 
 function transposeScoreColumns(scores, rowCount) {
@@ -467,136 +509,69 @@ function transposeScoreColumns(scores, rowCount) {
   return rows;
 }
 
-function emptyScores() {
-  return Object.fromEntries(SCORE_KEYS.map((key) => [key, 0]));
-}
-
-function parseTabbedLine(line) {
-  const columns = line.split("\t").map(cleanValue).filter((column) => column !== "");
-  if (columns.length < 6) return null;
-  const scores = parseScores(columns.slice(-4));
-  if (!scores) return null;
-  const textColumns = columns.slice(0, -4);
-  return {
-    Group: textColumns[0] || "",
-    Songs: textColumns.slice(1).join(" "),
-    ...scores
-  };
-}
-
-function parseSpacedLine(line) {
-  const scoreMatch = line.match(/(.+?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)$/);
-  if (!scoreMatch) return null;
-
-  const prefix = cleanValue(scoreMatch[1]);
-  const scores = parseScores(scoreMatch.slice(2));
-  if (!scores) return null;
-
-  const groupStart = prefix.match(/^(\d+\.\s+.+?\([^)]+\))\s+(Total:\s*\d+(?:\s+Points)?)/i);
-  if (groupStart) return { Group: groupStart[1], Songs: groupStart[2], ...scores };
-
-  const detailsWithSong = prefix.match(/^(.*?(?:\(\d+\)|OnStage:\s*\d+))\s+(.+)$/i);
-  if (detailsWithSong) {
-    return { Group: detailsWithSong[1], Songs: detailsWithSong[2], ...scores };
-  }
-
-  return { Group: "", Songs: prefix, ...scores };
-}
+// ---------------------------------------------------------------------------
+// CSV reader: one row per group/round/song, in Scoresheet Tools CSV layout.
+// ---------------------------------------------------------------------------
 
 function rowsToGroups(rows, warnings) {
-  // Convert row-oriented CSV records into the same canonical group object that
-  // the pasted-PDF parser produces.
   const groups = [];
   let currentGroup = null;
   let currentRound = "Finals";
   let details = [];
+
+  const finishGroup = () => {
+    if (!currentGroup) return;
+    applyGroupDetails(details, currentGroup);
+    groups.push(currentGroup);
+  };
 
   for (const row of rows) {
     const groupText = cleanValue(row.Group);
     const songText = cleanValue(row.Songs);
 
     if (/^\d+\./.test(groupText)) {
-      if (currentGroup) {
-        processGroupDetails(details, currentGroup);
-        groups.push(currentGroup);
-      }
-
+      finishGroup();
       details = [];
       currentRound = "Finals";
-      currentGroup = createGroup(groupText, extractScores(row));
+      currentGroup = createGroup(groupText);
+      currentGroup.combined_total_scores = extractScores(row);
+      currentGroup.rounds.Finals = { scores: extractScores(row), songs: [] };
     } else if (currentGroup && groupText) {
       details.push(groupText);
     }
 
     if (!currentGroup || !songText) continue;
 
-    const totalMatch = songText.match(/Total:\s*(\d+)/i);
-    if (totalMatch) {
-      currentGroup.combined_total_scores.Points = Number(totalMatch[1]);
-      currentGroup.rounds[currentRound].scores.Points = Number(totalMatch[1]);
+    if (TOTAL_LINE.test(songText)) {
+      const points = numberFromLine(songText);
+      currentGroup.combined_total_scores.Points = points;
+      currentGroup.rounds[currentRound].scores.Points = points;
       continue;
     }
 
-    const roundName = ROUND_NAMES.find((name) => songText.startsWith(`${name}:`));
+    const roundName = roundNameOf(songText);
     if (roundName) {
       currentRound = roundName;
-      currentGroup.rounds[currentRound] ||= { scores: {}, songs: [] };
-      currentGroup.rounds[currentRound].scores = extractScores(row);
+      const songs = currentGroup.rounds[currentRound]?.songs || [];
+      currentGroup.rounds[currentRound] = {
+        scores: { ...extractScores(row), Points: numberFromLine(songText) },
+        songs
+      };
       continue;
     }
 
-    currentGroup.rounds[currentRound] ||= { scores: currentGroup.combined_total_scores, songs: [] };
+    currentGroup.rounds[currentRound] ||= { scores: { ...currentGroup.combined_total_scores }, songs: [] };
     currentGroup.rounds[currentRound].songs.push({ title: songText, scores: extractScores(row) });
   }
 
-  if (currentGroup) {
-    processGroupDetails(details, currentGroup);
-    groups.push(currentGroup);
-  }
+  finishGroup();
 
   for (const group of groups) {
-    const title = group.group_details.group;
     const songCount = Object.values(group.rounds).reduce((count, round) => count + round.songs.length, 0);
-    if (songCount === 0) warnings.push(`Parsed ${title}, but did not find any song rows for it.`);
+    if (songCount === 0) warnings.push(`Parsed ${group.group_details.group}, but did not find any song rows for it.`);
   }
 
   return groups;
-}
-
-function createGroup(groupText, scores) {
-  const match = groupText.match(/^(\d+)\.\s*(.*?)(?:\s+\(([^)]+)\))?$/);
-  const placement = match ? Number(match[1]) : null;
-  const group = match ? cleanValue(match[2]) : groupText;
-  const district = match ? cleanValue(match[3] || "") : "";
-
-  return {
-    group_details: { placement, group, district },
-    combined_total_scores: { ...scores },
-    rounds: {
-      Finals: { scores: { ...scores }, songs: [] }
-    }
-  };
-}
-
-function processGroupDetails(detailsList, group) {
-  const details = cleanValue(detailsList.join(" "));
-  if (!details) return;
-
-  if (/Dir\(s\):/i.test(details)) {
-    const representing = details.match(/^(.*?)(?:\s+\(\d+\))?\s+Dir\(s\):/i);
-    const directors = details.match(/Dir\(s\):\s*(.*?)(?:;\s*OnStage:|$)/i);
-    const onStage = details.match(/OnStage:\s*(\d+)/i);
-
-    if (representing) group.group_details.representing = cleanValue(representing[1]);
-    if (directors) group.group_details.directors = cleanValue(directors[1]);
-    if (onStage) group.group_details.on_stage = Number(onStage[1]);
-  } else {
-    const district = details.match(/^(.*?)(?:\s+\(\d+\))/);
-    const members = details.match(/\)\s*(.+)$/);
-
-    if (district) group.group_details.district = cleanValue(district[1]);
-    if (members) group.group_details.members = cleanValue(members[1].replace(/\bnan\b/g, ""));
-  }
 }
 
 function normalizeGroups(groups) {
@@ -612,25 +587,25 @@ function normalizeGroups(groups) {
   }));
 }
 
+// ---------------------------------------------------------------------------
+// Small helpers
+// ---------------------------------------------------------------------------
+
+function emptyScores() {
+  return Object.fromEntries(SCORE_KEYS.map((key) => [key, 0]));
+}
+
 function extractScores(row) {
   return Object.fromEntries(SCORE_KEYS.map((key) => [key, Number(row[key] || 0)]));
 }
 
-function parseScores(values) {
-  if (values.length !== 4 || values.some((value) => value === "" || Number.isNaN(Number(value)))) return null;
-  return Object.fromEntries(SCORE_KEYS.map((key, index) => [key, Number(values[index])]));
-}
-
-function hasScoreTail(line) {
-  return /\s-?\d+(?:\.\d+)?\s+-?\d+(?:\.\d+)?\s+-?\d+(?:\.\d+)?\s+-?\d+(?:\.\d+)?$/.test(line);
-}
-
-function isNonTableLine(line) {
-  return /^(Group\s+Songs\s+MUS|Official Scoring Summary|Official Panel|Awards|Footnotes|Draw|Published by|Page \d+)/i.test(line);
+function roundNameOf(line) {
+  return ROUND_NAMES.find((name) => line.startsWith(`${name}:`));
 }
 
 function isTableArtifactLine(line) {
-  return /^(Group\s+Songs\s+MUS|Official Scoring Summary|Official Panel|PC:|ADM:|MUS:|PER:|SNG:|Published by|-- \d+ of \d+ --)$/i.test(line);
+  // Page headers/footers that PDF.js places inside the table on multi-page sheets.
+  return /^(?:Group\s+Songs\s+MUS\b.*|Official Scoring Summary.*|Official Panel|(?:PC|ADM|MUS|PER|SNG):.*|Published by .*|-- \d+ of \d+ --)$/i.test(line);
 }
 
 function isScoreLine(line) {
@@ -638,16 +613,12 @@ function isScoreLine(line) {
 }
 
 function isSongLine(line) {
-  return !isScoreLine(line) && !/^Total:\s*\d+/i.test(line);
+  return !isScoreLine(line) && !TOTAL_LINE.test(line);
 }
 
 function numberFromLine(line) {
   const match = String(line).match(/\d+/);
   return match ? Number(match[0]) : undefined;
-}
-
-function stripAwardNumbers(value) {
-  return cleanValue(value.replace(/\s+\([\d,\s]+\)$/, ""));
 }
 
 function cleanValue(value) {

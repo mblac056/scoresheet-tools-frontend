@@ -5,12 +5,15 @@
             "group": "The Westminster Chorus",
             "district": "FWD",
             "representing": "Westminster, CA",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Dr. Dan Wessler",
             "on_stage": 90
         },
         "combined_total_scores": {
             "MUS": 96.8,
-            "PER": 94.0,
+            "PER": 94,
             "SNG": 96.2,
             "Total": 95.6,
             "Points": 2295
@@ -19,7 +22,7 @@
             "Finals": {
                 "scores": {
                     "MUS": 96.8,
-                    "PER": 94.0,
+                    "PER": 94,
                     "SNG": 96.2,
                     "Total": 95.6,
                     "Points": 2295
@@ -30,7 +33,7 @@
                         "scores": {
                             "MUS": 97.8,
                             "PER": 93.5,
-                            "SNG": 97.0,
+                            "SNG": 97,
                             "Total": 96.1
                         }
                     },
@@ -53,22 +56,25 @@
             "group": "Heralds of Harmony",
             "district": "SUN",
             "representing": "Tampa, FL",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Tony De Rosa, Clay Hine",
             "on_stage": 114
         },
         "combined_total_scores": {
-            "MUS": 95.0,
+            "MUS": 95,
             "PER": 93.4,
-            "SNG": 93.0,
+            "SNG": 93,
             "Total": 93.8,
             "Points": 2251
         },
         "rounds": {
             "Finals": {
                 "scores": {
-                    "MUS": 95.0,
+                    "MUS": 95,
                     "PER": 93.4,
-                    "SNG": 93.0,
+                    "SNG": 93,
                     "Total": 93.8,
                     "Points": 2251
                 },
@@ -101,12 +107,15 @@
             "group": "Gotham",
             "district": "MAD",
             "representing": "Hell's Kitchen, NY",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Anna Chelak, Keith Harris",
             "on_stage": 98
         },
         "combined_total_scores": {
-            "MUS": 93.0,
-            "PER": 94.0,
+            "MUS": 93,
+            "PER": 94,
             "SNG": 93.5,
             "Total": 93.5,
             "Points": 2244
@@ -114,8 +123,8 @@
         "rounds": {
             "Finals": {
                 "scores": {
-                    "MUS": 93.0,
-                    "PER": 94.0,
+                    "MUS": 93,
+                    "PER": 94,
                     "SNG": 93.5,
                     "Total": 93.5,
                     "Points": 2244
@@ -125,8 +134,8 @@
                         "title": "Why Try To Change Me Now? [Cay Outerbridge]",
                         "scores": {
                             "MUS": 91.5,
-                            "PER": 92.0,
-                            "SNG": 93.0,
+                            "PER": 92,
+                            "SNG": 93,
                             "Total": 92.2
                         }
                     },
@@ -134,8 +143,8 @@
                         "title": "All Over The World/Dancing In The Street [Patrick McAlexander]",
                         "scores": {
                             "MUS": 94.5,
-                            "PER": 96.0,
-                            "SNG": 94.0,
+                            "PER": 96,
+                            "SNG": 94,
                             "Total": 94.8
                         }
                     }
@@ -149,6 +158,9 @@
             "group": "Parkside Harmony",
             "district": "MAD",
             "representing": "Hershey, PA",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Vincent Sandroni & Sean Devine",
             "on_stage": 54
         },
@@ -172,8 +184,8 @@
                     {
                         "title": "50's Gold Medley [Aaron Dale]",
                         "scores": {
-                            "MUS": 94.0,
-                            "PER": 93.0,
+                            "MUS": 94,
+                            "PER": 93,
                             "SNG": 92.8,
                             "Total": 93.3
                         }
@@ -182,7 +194,7 @@
                         "title": "American Pie [Aaron Dale]",
                         "scores": {
                             "MUS": 93.3,
-                            "PER": 94.0,
+                            "PER": 94,
                             "SNG": 91.5,
                             "Total": 92.9
                         }
@@ -197,12 +209,15 @@
             "group": "Alexandria Harmonizers",
             "district": "MAD",
             "representing": "Alexandria, VA",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Joe Cerutti",
             "on_stage": 60
         },
         "combined_total_scores": {
             "MUS": 90.4,
-            "PER": 90.0,
+            "PER": 90,
             "SNG": 89.4,
             "Total": 89.9,
             "Points": 2158
@@ -211,14 +226,14 @@
             "Finals": {
                 "scores": {
                     "MUS": 90.4,
-                    "PER": 90.0,
+                    "PER": 90,
                     "SNG": 89.4,
                     "Total": 89.9,
                     "Points": 2158
                 },
                 "songs": [
                     {
-                        "title": "But The World Goes \u00e2\u0080\u0098Round [Kevin Keller]",
+                        "title": "But The World Goes 'Round [Kevin Keller]",
                         "scores": {
                             "MUS": 89.8,
                             "PER": 89.3,
@@ -229,7 +244,7 @@
                     {
                         "title": "Lullaby Of Broadway (from Gold Diggers) [David Wright]",
                         "scores": {
-                            "MUS": 91.0,
+                            "MUS": 91,
                             "PER": 90.8,
                             "SNG": 89.5,
                             "Total": 90.4
@@ -245,6 +260,9 @@
             "group": "Fog City Singers",
             "district": "FWD",
             "representing": "Barbary Coast, CA",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Kory Reid",
             "on_stage": 46
         },
@@ -252,7 +270,7 @@
             "MUS": 88.2,
             "PER": 87.7,
             "SNG": 88.3,
-            "Total": 88.0,
+            "Total": 88,
             "Points": 2112
         },
         "rounds": {
@@ -261,7 +279,7 @@
                     "MUS": 88.2,
                     "PER": 87.7,
                     "SNG": 88.3,
-                    "Total": 88.0,
+                    "Total": 88,
                     "Points": 2112
                 },
                 "songs": [
@@ -278,7 +296,7 @@
                         "title": "Corner Of The Sky (from Pippin) [Theo Hicks]",
                         "scores": {
                             "MUS": 87.5,
-                            "PER": 87.0,
+                            "PER": 87,
                             "SNG": 87.8,
                             "Total": 87.4
                         }
@@ -293,13 +311,16 @@
             "group": "City Lights Chorus",
             "district": "PIO",
             "representing": "The Motor City Metro, MI",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Aaron Pollard, Brandon Smith",
             "on_stage": 51
         },
         "combined_total_scores": {
             "MUS": 88.2,
             "PER": 87.4,
-            "SNG": 88.0,
+            "SNG": 88,
             "Total": 87.8,
             "Points": 2108
         },
@@ -308,7 +329,7 @@
                 "scores": {
                     "MUS": 88.2,
                     "PER": 87.4,
-                    "SNG": 88.0,
+                    "SNG": 88,
                     "Total": 87.8,
                     "Points": 2108
                 },
@@ -318,7 +339,7 @@
                         "scores": {
                             "MUS": 88.5,
                             "PER": 87.8,
-                            "SNG": 89.0,
+                            "SNG": 89,
                             "Total": 88.4
                         }
                     },
@@ -326,8 +347,8 @@
                         "title": "Take A Look At Us Now (from Lyle, Lyle, Crocodile) [Kohl Kitzmiller]",
                         "scores": {
                             "MUS": 87.8,
-                            "PER": 87.0,
-                            "SNG": 87.0,
+                            "PER": 87,
+                            "SNG": 87,
                             "Total": 87.3
                         }
                     }
@@ -341,6 +362,9 @@
             "group": "Sound of The Rockies",
             "district": "RMD",
             "representing": "Denver Mile High, CO",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Tyler Wigginton",
             "on_stage": 70
         },
@@ -375,7 +399,7 @@
                         "scores": {
                             "MUS": 87.8,
                             "PER": 83.8,
-                            "SNG": 87.0,
+                            "SNG": 87,
                             "Total": 86.2
                         }
                     }
@@ -389,6 +413,9 @@
             "group": "Visions of Harmony",
             "district": "CSD",
             "representing": "St. Charles, MO",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Erin Odell",
             "on_stage": 61
         },
@@ -437,13 +464,16 @@
             "group": "Space City Sound",
             "district": "SWD",
             "representing": "Houston Metro Area, TX",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Patrick McAlexander",
             "on_stage": 45
         },
         "combined_total_scores": {
             "MUS": 85.7,
             "PER": 86.2,
-            "SNG": 85.0,
+            "SNG": 85,
             "Total": 85.6,
             "Points": 2054
         },
@@ -452,7 +482,7 @@
                 "scores": {
                     "MUS": 85.7,
                     "PER": 86.2,
-                    "SNG": 85.0,
+                    "SNG": 85,
                     "Total": 85.6,
                     "Points": 2054
                 },
@@ -462,16 +492,16 @@
                         "scores": {
                             "MUS": 85.3,
                             "PER": 85.5,
-                            "SNG": 85.0,
+                            "SNG": 85,
                             "Total": 85.3
                         }
                     },
                     {
                         "title": "When I Grow Up (from Matilda) [Patrick McAlexander]",
                         "scores": {
-                            "MUS": 86.0,
+                            "MUS": 86,
                             "PER": 86.8,
-                            "SNG": 85.0,
+                            "SNG": 85,
                             "Total": 85.9
                         }
                     }
@@ -485,6 +515,9 @@
             "group": "Parkside Melody",
             "district": "MAD",
             "representing": "Hershey, PA",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Madeleine Larrimore, Melody Hine",
             "on_stage": 28
         },
@@ -517,9 +550,9 @@
                     {
                         "title": "Take It To The Limit [Melody Hine]",
                         "scores": {
-                            "MUS": 86.0,
+                            "MUS": 86,
                             "PER": 85.8,
-                            "SNG": 86.0,
+                            "SNG": 86,
                             "Total": 85.9
                         }
                     }
@@ -533,6 +566,9 @@
             "group": "PDX Voices",
             "district": "EVG",
             "representing": "Portland, OR",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Rob Roman",
             "on_stage": 34
         },
@@ -556,7 +592,7 @@
                     {
                         "title": "Beautiful/I Am What I Am [Melody Hine]",
                         "scores": {
-                            "MUS": 85.0,
+                            "MUS": 85,
                             "PER": 84.3,
                             "SNG": 86.3,
                             "Total": 85.2
@@ -566,7 +602,7 @@
                         "title": "I Wanna Dance With Somebody (Who Loves Me) [Kohl Kitzmiller]",
                         "scores": {
                             "MUS": 83.3,
-                            "PER": 85.0,
+                            "PER": 85,
                             "SNG": 85.5,
                             "Total": 84.6
                         }
@@ -581,12 +617,15 @@
             "group": "The Recruits",
             "district": "CSD",
             "representing": "St. Charles, MO",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Eric Dalbey, Keegan Eich",
             "on_stage": 32
         },
         "combined_total_scores": {
             "MUS": 85.5,
-            "PER": 84.0,
+            "PER": 84,
             "SNG": 84.4,
             "Total": 84.6,
             "Points": 2031
@@ -595,7 +634,7 @@
             "Finals": {
                 "scores": {
                     "MUS": 85.5,
-                    "PER": 84.0,
+                    "PER": 84,
                     "SNG": 84.4,
                     "Total": 84.6,
                     "Points": 2031
@@ -605,7 +644,7 @@
                         "title": "Never Never Land (from Peter Pan) [David Wright]",
                         "scores": {
                             "MUS": 85.5,
-                            "PER": 83.0,
+                            "PER": 83,
                             "SNG": 84.8,
                             "Total": 84.4
                         }
@@ -614,8 +653,8 @@
                         "title": "Take It Up A Step (from Some Like It Hot) [David Wright]",
                         "scores": {
                             "MUS": 85.5,
-                            "PER": 85.0,
-                            "SNG": 84.0,
+                            "PER": 85,
+                            "SNG": 84,
                             "Total": 84.8
                         }
                     }
@@ -629,6 +668,9 @@
             "group": "Prism",
             "district": "SWD",
             "representing": "Town North Plano, TX",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Jake Bavarsky",
             "on_stage": 62
         },
@@ -652,7 +694,7 @@
                     {
                         "title": "Let's Be Bad (from Smash) [Melody Hine]",
                         "scores": {
-                            "MUS": 84.0,
+                            "MUS": 84,
                             "PER": 84.8,
                             "SNG": 85.3,
                             "Total": 84.7
@@ -676,7 +718,10 @@
             "placement": 15,
             "group": "Southern Gateway Chorus",
             "district": "JAD",
-            "representing": "Western Hills",
+            "representing": "Western Hills (Cincinnati), OH",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Jeff Legters",
             "on_stage": 57
         },
@@ -709,8 +754,8 @@
                     {
                         "title": "Who'd I Be? (from Shrek The Musical) [Theo Hicks]",
                         "scores": {
-                            "MUS": 85.0,
-                            "PER": 85.0,
+                            "MUS": 85,
+                            "PER": 85,
                             "SNG": 82.8,
                             "Total": 84.3
                         }
@@ -725,6 +770,9 @@
             "group": "Great River Voices",
             "district": "CAR",
             "representing": "Northern Kentucky, KY",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Drew Wheaton",
             "on_stage": 39
         },
@@ -760,7 +808,7 @@
                             "MUS": 84.3,
                             "PER": 84.5,
                             "SNG": 83.3,
-                            "Total": 84.0
+                            "Total": 84
                         }
                     }
                 ]
@@ -773,6 +821,9 @@
             "group": "Toronto Northern Lights",
             "district": "ONT",
             "representing": "Toronto, ON",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Andrew Carolan",
             "on_stage": 36
         },
@@ -797,17 +848,17 @@
                         "title": "It Could Happen To You [Steven Armstrong]",
                         "scores": {
                             "MUS": 83.5,
-                            "PER": 84.0,
+                            "PER": 84,
                             "SNG": 83.5,
                             "Total": 83.7
                         }
                     },
                     {
-                        "title": "How Do You Keep The Music Playing? (from Best Friends) [Andrew Carola...",
+                        "title": "How Do You Keep The Music Playing? (from Best Friends) [Andrew Carola…",
                         "scores": {
                             "MUS": 83.8,
                             "PER": 84.8,
-                            "SNG": 83.0,
+                            "SNG": 83,
                             "Total": 83.8
                         }
                     }
@@ -821,6 +872,9 @@
             "group": "Mixed Nuts",
             "district": "Holland Harmony",
             "representing": "Holland Harmony",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Stuart Sides, Katy Taylor",
             "on_stage": 40
         },
@@ -845,8 +899,8 @@
                         "title": "Lately [Matt Gallagher]",
                         "scores": {
                             "MUS": 83.3,
-                            "PER": 82.0,
-                            "SNG": 84.0,
+                            "PER": 82,
+                            "SNG": 84,
                             "Total": 83.1
                         }
                     },
@@ -854,7 +908,7 @@
                         "title": "Footloose [Aaron Dale]",
                         "scores": {
                             "MUS": 83.8,
-                            "PER": 83.0,
+                            "PER": 83,
                             "SNG": 84.3,
                             "Total": 83.7
                         }
@@ -869,6 +923,9 @@
             "group": "The White Rosettes",
             "district": "LABBS",
             "representing": "Leeds, UK",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Sally McLean",
             "on_stage": 56
         },
@@ -876,7 +933,7 @@
             "MUS": 83.9,
             "PER": 81.9,
             "SNG": 83.3,
-            "Total": 83.0,
+            "Total": 83,
             "Points": 1992
         },
         "rounds": {
@@ -885,7 +942,7 @@
                     "MUS": 83.9,
                     "PER": 81.9,
                     "SNG": 83.3,
-                    "Total": 83.0,
+                    "Total": 83,
                     "Points": 1992
                 },
                 "songs": [
@@ -903,7 +960,7 @@
                         "scores": {
                             "MUS": 83.5,
                             "PER": 82.3,
-                            "SNG": 83.0,
+                            "SNG": 83,
                             "Total": 82.9
                         }
                     }
@@ -917,12 +974,15 @@
             "group": "Vocal Revolution",
             "district": "NED",
             "representing": "Greater Boston, MA",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Cay Outerbridge",
             "on_stage": 37
         },
         "combined_total_scores": {
-            "MUS": 83.0,
-            "PER": 83.0,
+            "MUS": 83,
+            "PER": 83,
             "SNG": 82.8,
             "Total": 82.9,
             "Points": 1990
@@ -930,8 +990,8 @@
         "rounds": {
             "Finals": {
                 "scores": {
-                    "MUS": 83.0,
-                    "PER": 83.0,
+                    "MUS": 83,
+                    "PER": 83,
                     "SNG": 82.8,
                     "Total": 82.9,
                     "Points": 1990
@@ -940,7 +1000,7 @@
                     {
                         "title": "It Shouldn't Happen To A Dream [Cay Outerbridge]",
                         "scores": {
-                            "MUS": 83.0,
+                            "MUS": 83,
                             "PER": 83.3,
                             "SNG": 82.5,
                             "Total": 82.9
@@ -949,9 +1009,9 @@
                     {
                         "title": "Old Devil Moon (from Finian's Rainbow) [Aaron Dale]",
                         "scores": {
-                            "MUS": 83.0,
+                            "MUS": 83,
                             "PER": 82.8,
-                            "SNG": 83.0,
+                            "SNG": 83,
                             "Total": 82.9
                         }
                     }
@@ -965,6 +1025,9 @@
             "group": "Vocal Confluence",
             "district": "JAD",
             "representing": "Pittsburgh Metro, PA",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Brandon Rauch",
             "on_stage": 46
         },
@@ -988,9 +1051,9 @@
                     {
                         "title": "Beautiful [Kohl Kitzmiller]",
                         "scores": {
-                            "MUS": 83.0,
+                            "MUS": 83,
                             "PER": 82.5,
-                            "SNG": 83.0,
+                            "SNG": 83,
                             "Total": 82.8
                         }
                     },
@@ -998,7 +1061,7 @@
                         "title": "How Far I'll Go (from Moana) [Matt Gallagher]",
                         "scores": {
                             "MUS": 81.5,
-                            "PER": 82.0,
+                            "PER": 82,
                             "SNG": 83.3,
                             "Total": 82.3
                         }
@@ -1013,6 +1076,9 @@
             "group": "Sound of Illinois",
             "district": "ILL",
             "representing": "Bloomington, IL",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Tim Beutel & Terry Ludwig",
             "on_stage": 52
         },
@@ -1036,7 +1102,7 @@
                     {
                         "title": "Somewhere Out There (from An American Tail) [Brent Graham]",
                         "scores": {
-                            "MUS": 82.0,
+                            "MUS": 82,
                             "PER": 82.5,
                             "SNG": 82.8,
                             "Total": 82.4
@@ -1061,6 +1127,9 @@
             "group": "Great Lakes Chorus",
             "district": "PIO",
             "representing": "Grand Rapids, MI",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Jamie Carey",
             "on_stage": 47
         },
@@ -1085,13 +1154,13 @@
                         "title": "Strangers Like Me (from Tarzan) [Kevin Keller]",
                         "scores": {
                             "MUS": 79.8,
-                            "PER": 83.0,
+                            "PER": 83,
                             "SNG": 82.5,
                             "Total": 81.8
                         }
                     },
                     {
-                        "title": "You\u00e2\u0080\u0099ll Be In My Heart (Kala's Lullaby) [Kevin Keller]",
+                        "title": "You'll Be In My Heart (Kala's Lullaby) [Kevin Keller]",
                         "scores": {
                             "MUS": 81.3,
                             "PER": 82.5,
@@ -1109,6 +1178,9 @@
             "group": "SmorgasChorus",
             "district": "CSD",
             "representing": "South Central Kansas, KS",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Matt Webber",
             "on_stage": 36
         },
@@ -1134,8 +1206,8 @@
                         "scores": {
                             "MUS": 81.8,
                             "PER": 81.3,
-                            "SNG": 80.0,
-                            "Total": 81.0
+                            "SNG": 80,
+                            "Total": 81
                         }
                     },
                     {
@@ -1157,6 +1229,9 @@
             "group": "Voices United",
             "district": "NED",
             "representing": "Southern New England",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Elyssa Hurley, Chad Putka",
             "on_stage": 56
         },
@@ -1180,9 +1255,9 @@
                     {
                         "title": "Both Sides Now [Cay Outerbridge]",
                         "scores": {
-                            "MUS": 81.0,
+                            "MUS": 81,
                             "PER": 80.3,
-                            "SNG": 81.0,
+                            "SNG": 81,
                             "Total": 80.8
                         }
                     },
@@ -1192,7 +1267,7 @@
                             "MUS": 81.3,
                             "PER": 80.5,
                             "SNG": 81.3,
-                            "Total": 81.0
+                            "Total": 81
                         }
                     }
                 ]
@@ -1205,6 +1280,9 @@
             "group": "Heart of Carolina A Cappella",
             "district": "NSC",
             "representing": "Central Carolina",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Bill Adams",
             "on_stage": 41
         },
@@ -1237,8 +1315,8 @@
                     {
                         "title": "Corner Of The Sky (from Pippin) [William Adams]",
                         "scores": {
-                            "MUS": 80.0,
-                            "PER": 81.0,
+                            "MUS": 80,
+                            "PER": 81,
                             "SNG": 80.5,
                             "Total": 80.5
                         }
@@ -1253,6 +1331,9 @@
             "group": "Southwest Vocal Alliance",
             "district": "FWD",
             "representing": "Maricopa County, AZ",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Danny Ryan",
             "on_stage": 37
         },
@@ -1277,7 +1358,7 @@
                         "title": "This Time Around [Kohl Kitzmiller]",
                         "scores": {
                             "MUS": 81.3,
-                            "PER": 80.0,
+                            "PER": 80,
                             "SNG": 80.8,
                             "Total": 80.7
                         }
@@ -1301,11 +1382,14 @@
             "group": "Dream Chorus - Clancy",
             "district": "BHS",
             "representing": "Barbershop Harmony Society",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Greg Clancy",
             "on_stage": 43
         },
         "combined_total_scores": {
-            "MUS": 81.0,
+            "MUS": 81,
             "PER": 77.5,
             "SNG": 81.3,
             "Total": 79.9,
@@ -1314,7 +1398,7 @@
         "rounds": {
             "Finals": {
                 "scores": {
-                    "MUS": 81.0,
+                    "MUS": 81,
                     "PER": 77.5,
                     "SNG": 81.3,
                     "Total": 79.9,
@@ -1325,7 +1409,7 @@
                         "title": "It's A Grand Night For Singing (from State Fair) [Peter Rupay]",
                         "scores": {
                             "MUS": 80.3,
-                            "PER": 77.0,
+                            "PER": 77,
                             "SNG": 81.5,
                             "Total": 79.6
                         }
@@ -1334,8 +1418,8 @@
                         "title": "Do I Love You? (from DuBarry Was A Lady) [Brent Graham]",
                         "scores": {
                             "MUS": 81.8,
-                            "PER": 78.0,
-                            "SNG": 81.0,
+                            "PER": 78,
+                            "SNG": 81,
                             "Total": 80.3
                         }
                     }
@@ -1349,13 +1433,16 @@
             "group": "Sound by Southwest",
             "district": "SWD",
             "representing": "San Antonio, TX",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Manny Lopez",
             "on_stage": 27
         },
         "combined_total_scores": {
             "MUS": 79.7,
             "PER": 81.2,
-            "SNG": 78.0,
+            "SNG": 78,
             "Total": 79.6,
             "Points": 1910
         },
@@ -1364,7 +1451,7 @@
                 "scores": {
                     "MUS": 79.7,
                     "PER": 81.2,
-                    "SNG": 78.0,
+                    "SNG": 78,
                     "Total": 79.6,
                     "Points": 1910
                 },
@@ -1397,6 +1484,9 @@
             "group": "Harbourtown Sound",
             "district": "ONT",
             "representing": "Hamilton, ON",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Jordan Travis",
             "on_stage": 56
         },
@@ -1404,7 +1494,7 @@
             "MUS": 79.2,
             "PER": 80.3,
             "SNG": 77.5,
-            "Total": 79.0,
+            "Total": 79,
             "Points": 1895
         },
         "rounds": {
@@ -1413,15 +1503,15 @@
                     "MUS": 79.2,
                     "PER": 80.3,
                     "SNG": 77.5,
-                    "Total": 79.0,
+                    "Total": 79,
                     "Points": 1895
                 },
                 "songs": [
                     {
                         "title": "Always On My Mind [Andrew Carolan]",
                         "scores": {
-                            "MUS": 80.0,
-                            "PER": 80.0,
+                            "MUS": 80,
+                            "PER": 80,
                             "SNG": 78.3,
                             "Total": 79.4
                         }
@@ -1445,13 +1535,16 @@
             "group": "Pacific Coast Harmony",
             "district": "FWD",
             "representing": "La Jolla, CA",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Bonnie McKibben",
             "on_stage": 36
         },
         "combined_total_scores": {
             "MUS": 79.4,
             "PER": 78.7,
-            "SNG": 78.0,
+            "SNG": 78,
             "Total": 78.7,
             "Points": 1888
         },
@@ -1460,7 +1553,7 @@
                 "scores": {
                     "MUS": 79.4,
                     "PER": 78.7,
-                    "SNG": 78.0,
+                    "SNG": 78,
                     "Total": 78.7,
                     "Points": 1888
                 },
@@ -1470,7 +1563,7 @@
                         "scores": {
                             "MUS": 79.3,
                             "PER": 78.5,
-                            "SNG": 78.0,
+                            "SNG": 78,
                             "Total": 78.6
                         }
                     },
@@ -1479,7 +1572,7 @@
                         "scores": {
                             "MUS": 79.5,
                             "PER": 78.8,
-                            "SNG": 78.0,
+                            "SNG": 78,
                             "Total": 78.8
                         }
                     }
@@ -1493,6 +1586,9 @@
             "group": "Harmonic Collective",
             "district": "SLD",
             "representing": "Liverpool, NY",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Sky Harris",
             "on_stage": 25
         },
@@ -1541,6 +1637,9 @@
             "group": "RSVP",
             "district": "SHD",
             "representing": "Germantown, TN",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Craig Brown, Shawn King",
             "on_stage": 22
         },
@@ -1565,7 +1664,7 @@
                         "title": "All The Way (from The Joker Is Wild) [Tom Gentry]",
                         "scores": {
                             "MUS": 76.8,
-                            "PER": 78.0,
+                            "PER": 78,
                             "SNG": 76.5,
                             "Total": 77.1
                         }
@@ -1589,12 +1688,15 @@
             "group": "Dream Chorus - Miller",
             "district": "BHS",
             "representing": "Barbershop Harmony Society",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Justin Miller",
             "on_stage": 43
         },
         "combined_total_scores": {
             "MUS": 76.2,
-            "PER": 76.0,
+            "PER": 76,
             "SNG": 75.2,
             "Total": 75.8,
             "Points": 1818
@@ -1603,7 +1705,7 @@
             "Finals": {
                 "scores": {
                     "MUS": 76.2,
-                    "PER": 76.0,
+                    "PER": 76,
                     "SNG": 75.2,
                     "Total": 75.8,
                     "Points": 1818
@@ -1612,7 +1714,7 @@
                     {
                         "title": "Look For The Light (from Only Murders In The Building) [Justin Miller]",
                         "scores": {
-                            "MUS": 78.0,
+                            "MUS": 78,
                             "PER": 76.3,
                             "SNG": 76.3,
                             "Total": 76.8
@@ -1623,7 +1725,7 @@
                         "scores": {
                             "MUS": 74.3,
                             "PER": 75.8,
-                            "SNG": 74.0,
+                            "SNG": 74,
                             "Total": 74.7
                         }
                     }
@@ -1637,6 +1739,9 @@
             "group": "Midwest Vocal Express",
             "district": "LOL",
             "representing": "Greendale, WI",
+            "award_eligibility": [
+                1
+            ],
             "directors": "Bryan Ziegler",
             "on_stage": 36
         },
@@ -1663,14 +1768,14 @@
                             "MUS": 75.5,
                             "PER": 79.3,
                             "SNG": 76.3,
-                            "Total": 77.0
+                            "Total": 77
                         }
                     },
                     {
                         "title": "Gilligan's Hike [Bryan Ziegler]",
                         "scores": {
-                            "MUS": 72.0,
-                            "PER": 78.0,
+                            "MUS": 72,
+                            "PER": 78,
                             "SNG": 73.5,
                             "Total": 74.5
                         }
